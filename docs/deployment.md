@@ -53,6 +53,6 @@ To set up the same thing under another account:
 3. Commit and push. This alone publishes nothing.
 4. Open **Actions › Deploy to GitHub Pages › Run workflow**.
 5. The app looks for updates when it starts, and when it returns to the foreground after more than an hour.
-6. It then shows 新版本已准备好. The new version starts only after the user taps 更新, and unsaved input is kept as a draft.
+6. It then shows 新版本已准备好. The new version starts when the user taps 更新, or the next time the app is opened after it was closed completely. Unsaved input is kept as a draft.
 
 An update replaces the app and leaves the ledger alone. Make a backup first anyway if the version changes how data is stored.

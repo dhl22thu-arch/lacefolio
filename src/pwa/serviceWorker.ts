@@ -28,10 +28,12 @@ export async function registerServiceWorker(): Promise<void> {
 
     const watchWorker = (worker: ServiceWorker | null) => {
       if (!worker) return
+      // The very first worker has nothing to replace. This has to be decided here: WebKit may hand
+      // over control of the page before it reports that the worker is installed.
+      const replacesAnother = registration.active !== null && registration.active !== worker
       const update = () => {
         if (worker.state === 'activated') offlineReady.value = true
-        // Without a controller this is the first installation, not an update.
-        if (worker.state === 'installed' && container.controller) {
+        if (worker.state === 'installed' && replacesAnother && container.controller) {
           ui.applyUpdate = () => worker.postMessage({ type: 'SKIP_WAITING' })
         }
       }

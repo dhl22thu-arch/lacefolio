@@ -46,6 +46,8 @@ PW_WEBKIT=1 npm run test:e2e
 
 The first form is for PowerShell, the second for macOS and Linux. `PW_CHANNEL=msedge` uses Edge instead of Chrome.
 
+On Windows, WebKit now and then stops drawing, and a single test times out while it waits for an element to be stable. Run that test again before looking for a bug.
+
 ## Guides
 
 - [Deploy the static files and publish a new version](docs/deployment.md)

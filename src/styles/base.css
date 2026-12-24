@@ -11,6 +11,11 @@ html {
   text-size-adjust: 100%;
   background: var(--bg);
   scroll-padding-top: calc(var(--safe-top) + 64px);
+  /*
+   * Short pages keep their scrollbar as well. WebKit can crash when one appears during a page
+   * transition, for example from a short list to a long form.
+   */
+  overflow-y: scroll;
 }
 
 body {
@@ -26,9 +31,12 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Sheets and alerts are modal dialogs; the page behind them must not scroll. */
-html:has(dialog[open]),
-html:has(dialog[open]) body {
+/*
+ * Sheets and alerts are modal dialogs; the page behind them must not scroll. A page transition ends
+ * this early: its dialog is still closing, and the scrollbar must not come back halfway through.
+ * Only the root element may be locked. With a locked body, sticky title bars would jump away.
+ */
+html:has(dialog[open]):not([data-transition]) {
   overflow: hidden;
 }
 

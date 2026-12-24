@@ -10,7 +10,7 @@
 
 - [ ] Add the app to the home screen as described in the [installation guide](iphone-installation.md). The icon shows a dress on rose, with the name 蕾丝手账.
 - [ ] Opened from the icon, the app fills the screen without Safari's bars. Nothing sits under the status bar or the home indicator.
-- [ ] 设置 › 这台设备 › 离线使用 shows 已就绪.
+- [ ] 设置 › 这台设备 › 离线使用 shows 已就绪. The home page does not offer 新版本已准备好 on the first start.
 - [ ] 请求长期保留 gives an answer. Note it: ____________
 - [ ] Turn on airplane mode, close the app in the app switcher and open it again. It starts and shows all records.
 - [ ] Still offline, record a payment, close and reopen the app. The payment is there exactly once.
@@ -59,7 +59,8 @@
 - [ ] Light and dark mode both look right, also when the phone switches while the app is open.
 - [ ] While scrolling, the bottom bar and the header blur what is behind them, and their labels stay easy to read. WebKit on Windows does not blur, so this is untested.
 - [ ] With a larger system text size, no amount is cut off.
-- [ ] Sheets slide up from the lower edge while the whole page behind them dims evenly.
+- [ ] Sheets slide up from the lower edge while the whole page behind them dims evenly. The title bar stays in its place.
+- [ ] With only one wish in the list, open it and go back. Start a second one, type a name, then choose 取消 and 放弃更改. The app never restarts by itself.
 - [ ] VoiceOver reads the amounts, states and buttons in Chinese. Focus stays inside an open sheet and returns to the button that opened it.
 - [ ] With 减弱动态效果 (Reduce Motion) on, sheets and pages change without sliding.
 

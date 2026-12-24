@@ -15,6 +15,7 @@ The owner keeps the requirements outside this repository. This page records how 
 | 7. Publishing | [GitHub Pages](deployment.md#4-github-pages), checked at the live address in Chrome and WebKit, also without a network | Done |
 | 8. Real iPhone | Installs and opens. The rest of the [device checklist](device-checklist.md) | **Open** |
 | 9. Version 1.1.0 | [Shop information and restock status](#version-110-shop-information-and-restock-status) | Done in Chrome and WebKit on a computer |
+| 10. Version 1.1.1 | [Three fixes](#version-111-three-fixes) | Done in Chrome and WebKit on a computer |
 
 ## Decisions
 
@@ -94,6 +95,20 @@ Numbers refer to section 11 of the update requirements. Unless noted otherwise, 
 `tests/fixtures` holds two backups with fictional records that the published version 1.0.0 wrote. Do not regenerate them: they prove that real old files can be restored.
 
 Before release, the update itself was tried once in both browsers: version 1.0.0 with records, payments, photos, settings and an unsaved draft was updated through 新版本已准备好. The stored data was identical afterwards.
+
+## Version 1.1.1: three fixes
+
+All three problems existed since version 1.0.0.
+
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| WebKit on a computer crashed during animated page changes: from a page that fits on the screen to a longer one, or while a dialog was still closing | A scrollbar appeared during the animation | Every page keeps its scrollbar, and a page change unlocks the page behind a dialog at once. Phones look the same as before, computers show an empty track beside short pages |
+| The title bar of a scrolled page disappeared behind an open sheet or dialog | The body was locked together with the root element | Only the root element is locked |
+| The first visit in WebKit often offered an update that did not exist | WebKit may hand over control of the page before it reports that the service worker is installed | The first service worker is recognised when it starts to install |
+
+The crash was missed because most browser tests run with reduced motion. On iOS the system handles page scrolling instead of the browser, so an iPhone is probably not affected by it. Nobody has tested that.
+
+The tests are in `motion.spec.ts` and `offline.spec.ts`. They fail on the older versions.
 
 ## Left for later
 

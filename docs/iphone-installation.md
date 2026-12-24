@@ -32,6 +32,6 @@ Even then, treat the phone as the working copy and the backup in your mailbox as
 
 ## Updates
 
-When a new version has been published, the home page shows 新版本已准备好. Tap 更新 when it suits you. If a form has unsaved input, the app asks first and keeps the input as a draft.
+When a new version has been published, the home page shows 新版本已准备好. Tap 更新 when it suits you. Closing the app completely and opening it again also switches to the new version. If a form has unsaved input, the app asks first and keeps the input as a draft.
 
 If something looks wrong after an update, close the app completely in the app switcher and open it again. Do not delete the icon, because that deletes the ledger.

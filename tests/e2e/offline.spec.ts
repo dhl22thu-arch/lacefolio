@@ -93,6 +93,17 @@ test('shows and changes shop information after a restart without a network', asy
   await expect(restarted.getByRole('link', { name: '前往淘宝店铺' })).toBeVisible()
 })
 
+test('does not take the first installation for an update', async ({ browser, server }) => {
+  // The order of the browser's messages varies in WebKit, so one new device would not be enough.
+  for (let device = 0; device < 3; device += 1) {
+    const page = await (await browser.newContext()).newPage()
+    await installApp(page, server)
+    await expect(page.getByRole('link', { name: '添加第一条计划' })).toBeVisible()
+    await expect(page.getByText('新版本已准备好')).toBeHidden()
+    await page.context().close()
+  }
+})
+
 test('offers an update, keeps the ledger and never reloads a tab with unsaved input', async ({ page, server }) => {
   await installApp(page, server)
   await addPlan(page, { name: '更新前的裙子', price: '500', deposit: '100', depositPaid: true })

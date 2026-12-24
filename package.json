@@ -1,7 +1,7 @@
 {
   "name": "lacefolio",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "description": "Offline-first, single-user wardrobe and payment planner (PWA).",
   "engines": {

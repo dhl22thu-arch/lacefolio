@@ -103,6 +103,7 @@ function transitionFor(to: RouteLocationNormalized, from: RouteLocationNormalize
 }
 
 let pageRendered: (() => void) | null = null
+let latestTransition: ViewTransition | null = null
 
 router.beforeResolve((to, from) => {
   scrollPositions.set(from.fullPath, window.scrollY)
@@ -118,9 +119,13 @@ router.beforeResolve((to, from) => {
       proceed()
       await rendered
     })
+    latestTransition = transition
     // Skipped transitions, for example in a hidden tab, still update the page.
     transition.ready.catch(() => {})
-    void transition.finished.finally(() => delete root.dataset.transition)
+    void transition.finished.finally(() => {
+      // A second tap can start the next transition before this one is over.
+      if (latestTransition === transition) delete root.dataset.transition
+    })
   })
 })
 
