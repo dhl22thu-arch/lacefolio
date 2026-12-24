@@ -2,6 +2,8 @@
 
 An offline-first web app for one person to track dress orders: agreed deposits, balance deadlines, separate fees, a wishlist and a private wardrobe. It installs on an iPhone from Safari, and its interface is in Simplified Chinese.
 
+**Open the app: <https://dhl22thu-arch.github.io/lacefolio/>**. The [installation guide](docs/iphone-installation.md) shows how to put it on the home screen. Everyone who opens it gets an empty ledger of their own on their own device.
+
 - **No account, server, analytics or third-party requests.** The production build carries a content security policy that only allows its own origin.
 - **Data stays on the device.** Records and photos live in IndexedDB. They leave it only in files that the user exports.
 - **Works offline after the first visit**, including photos, backup and restore.
@@ -46,7 +48,7 @@ The first form is for PowerShell, the second for macOS and Linux. `PW_CHANNEL=ms
 
 ## Guides
 
-- [Deploy the static files](docs/deployment.md)
+- [Deploy the static files and publish a new version](docs/deployment.md)
 - [Install on an iPhone](docs/iphone-installation.md)
 - [Back up by email and recover](docs/backup-and-recovery.md)
 - [Checklist for a real iPhone](docs/device-checklist.md)

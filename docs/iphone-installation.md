@@ -1,12 +1,12 @@
 # Install on an iPhone
 
-You need iOS 16.4 or newer and the HTTPS address of your [deployed copy](deployment.md). No App Store, developer account or cable is involved.
+You need iOS 16.4 or newer. No App Store, developer account or cable is involved.
 
 ## Install before you enter anything
 
 The home screen app and Safari can keep **separate ledgers**. Records entered in Safari may be missing in the installed app.
 
-1. Open the address in **Safari** while online.
+1. Open <https://dhl22thu-arch.github.io/lacefolio/> in **Safari** while online.
 2. Tap the share button. Some versions hide it behind **更多 (More)**.
 3. Choose **添加到主屏幕 (Add to Home Screen)**.
 4. If **作为网页 App 打开 (Open as Web App)** appears, leave it on. Tap **添加 (Add)**.

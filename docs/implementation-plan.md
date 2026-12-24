@@ -1,6 +1,6 @@
 # Implementation plan, decisions and test coverage
 
-The owner keeps the requirements document outside this repository. This page records how they were built and where each acceptance test lives.
+The owner keeps the requirements outside this repository. This page records how they were built and where each acceptance test lives.
 
 ## Phases
 
@@ -12,7 +12,8 @@ The owner keeps the requirements document outside this repository. This page rec
 | 4. Screens | Plans, timeline, wishlist, wardrobe, forms, payment sheets, details | Done |
 | 5. Offline | Installable app, service worker, controlled updates, icons | Done |
 | 6. Verification | Unit tests, browser tests, layout checks, production build | Done in Chrome and WebKit on a computer |
-| 7. Real iPhone | [Device checklist](device-checklist.md) | **Open** |
+| 7. Publishing | [GitHub Pages](deployment.md#4-github-pages), checked at the live address in Chrome and WebKit, also without a network | Done |
+| 8. Real iPhone | [Device checklist](device-checklist.md) | **Open** |
 
 ## Decisions
 

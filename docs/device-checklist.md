@@ -57,7 +57,7 @@
 
 ## Update
 
-- [ ] Publish a build with a higher version number, then reopen the app. 新版本已准备好 appears.
+- [ ] [Publish a build](deployment.md#5-publish-a-new-version) with a higher version number, then close the app in the app switcher and open it again. 新版本已准备好 appears.
 - [ ] Tap 更新 with unsaved input in a form. The app asks first and the input survives.
 - [ ] After the update, the version in 设置 is the new one and all records are still there.
 
