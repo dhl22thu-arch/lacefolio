@@ -3,6 +3,7 @@ import { computed, ref, shallowRef } from 'vue'
 import { DIALOG_CLOSE_DURATION } from '@/composables/modalDialog'
 import type { ImpactRow } from '@/domain/item'
 import type { Currency, PaymentTarget } from '@/domain/types'
+import { copyText } from '@/shared/share'
 
 export interface Toast {
   id: number
@@ -76,6 +77,19 @@ export const useUiStore = defineStore('ui', () => {
     current?.resolve(value)
   }
 
+  /** Copies text and says so. If the browser refuses, the text is shown for copying by hand. */
+  async function copy(text: string, message: string): Promise<void> {
+    if (await copyText(text)) {
+      toast(message, 'success')
+      return
+    }
+    await ask({
+      title: '没能自动复制，请长按下面的文字',
+      message: text,
+      actions: [{ value: 'close', label: '好', role: 'cancel' }],
+    })
+  }
+
   const sheet = shallowRef<SheetRequest | null>(null)
 
   function openSheet(request: SheetRequest): void {
@@ -106,6 +120,7 @@ export const useUiStore = defineStore('ui', () => {
     dialog,
     ask,
     answer,
+    copy,
     sheet,
     openSheet,
     closeSheet,

@@ -1,4 +1,6 @@
+import { SHOP_DEFAULTS } from '@/domain/item'
 import { SCHEMA_VERSION } from './format'
+import { isRaw, type Raw } from './validate'
 
 /**
  * Upgrades documents written by older releases, one version at a time.
@@ -6,16 +8,20 @@ import { SCHEMA_VERSION } from './format'
  * When the schema changes: raise SCHEMA_VERSION and add `[oldVersion]: (raw) => newRaw`.
  * Migrated data still goes through full validation afterwards.
  */
-export type Migration = (raw: Record<string, unknown>) => Record<string, unknown>
+export type Migration = (raw: Raw) => Raw
 
-export const MIGRATIONS: Record<number, Migration> = {}
+export const MIGRATIONS: Record<number, Migration> = {
+  1: (raw) => mapItems(raw, (item) => ({ ...SHOP_DEFAULTS, ...item })),
+}
 
-export function migrate(
-  raw: Record<string, unknown>,
-  fromVersion: number,
-  toVersion = SCHEMA_VERSION,
-  migrations = MIGRATIONS,
-): Record<string, unknown> {
+/** Leaves anything malformed as it is: validation follows and can name the problem. */
+function mapItems(raw: Raw, change: (item: Raw) => Raw): Raw {
+  const { data } = raw
+  if (!isRaw(data) || !Array.isArray(data.items)) return raw
+  return { ...raw, data: { ...data, items: data.items.map((item) => (isRaw(item) ? change(item) : item)) } }
+}
+
+export function migrate(raw: Raw, fromVersion: number, toVersion = SCHEMA_VERSION, migrations = MIGRATIONS): Raw {
   let document = raw
   for (let version = fromVersion; version < toVersion; version += 1) {
     const step = migrations[version]

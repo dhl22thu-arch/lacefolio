@@ -33,6 +33,13 @@ export const SALE_TYPES = [
 ] as const
 export type SaleType = (typeof SALE_TYPES)[number]
 
+/**
+ * Whether the design is announced to be sold again. "Not known yet" is deliberately different from
+ * "no plans", and none of the values says anything about payments or ownership.
+ */
+export const RESTOCK_STATUSES = ['PLANNED', 'NOT_PLANNED', 'UNKNOWN'] as const
+export type RestockStatus = (typeof RESTOCK_STATUSES)[number]
+
 /** Integer amount in the smallest currency unit. */
 export type Minor = number
 /** Calendar date without a time, formatted as `YYYY-MM-DD`. */
@@ -115,7 +122,13 @@ export interface Item {
   referencePrice: Minor | null
   release: ReleaseDetails
   channel: string
+  /** Page of this one product. */
   url: string
+  /** The store or seller, which is often not the brand. */
+  shopName: string | null
+  /** Home page of the store. */
+  shopUrl: string | null
+  restockStatus: RestockStatus
   notes: string
 
   receivedDate: LocalDate | null

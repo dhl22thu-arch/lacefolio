@@ -13,13 +13,14 @@ import NavBar from '@/components/NavBar.vue'
 import SegmentedControl from '@/components/SegmentedControl.vue'
 import { deviceTimeZone, formatTimestamp, timeZoneLabel } from '@/domain/dates'
 import { hasPaymentTerms, type DepositChoice, type FormKind } from '@/domain/form'
-import { CURRENCY_LABELS, FORM_FIELD_LABELS, SALE_TYPE_LABELS } from '@/domain/labels'
+import { CURRENCY_LABELS, FORM_FIELD_LABELS, RESTOCK_SHORT_LABELS, SALE_TYPE_LABELS } from '@/domain/labels'
 import { formatMoney, toDecimalText } from '@/domain/money'
-import { distinctBrands, distinctTags } from '@/domain/selectors'
-import { CURRENCIES, SALE_TYPES, type SaleType } from '@/domain/types'
+import { distinctBrands, distinctShopNames, distinctTags } from '@/domain/selectors'
+import { CURRENCIES, RESTOCK_STATUSES, SALE_TYPES, type SaleType } from '@/domain/types'
 import BalancePreview from '@/features/form/BalancePreview.vue'
 import FeesField from '@/features/form/FeesField.vue'
 import PhotosField from '@/features/form/PhotosField.vue'
+import ShopLinkField from '@/features/form/ShopLinkField.vue'
 import TagsField from '@/features/form/TagsField.vue'
 import { useItemForm, type FormMode } from '@/features/form/useItemForm'
 import { goBack } from '@/router'
@@ -62,6 +63,7 @@ const saleTypeOptions: { value: SaleType | ''; label: string }[] = [
   { value: '', label: '未设置' },
   ...SALE_TYPES.map((value) => ({ value, label: SALE_TYPE_LABELS[value] })),
 ]
+const restockOptions = RESTOCK_STATUSES.map((value) => ({ value, label: RESTOCK_SHORT_LABELS[value] }))
 const TIME_ZONES = [
   'Asia/Shanghai',
   'Asia/Hong_Kong',
@@ -81,6 +83,7 @@ const timeZoneOptions = computed(() => {
 })
 
 const brandSuggestions = computed(() => distinctBrands(ledger.views))
+const shopNameSuggestions = computed(() => distinctShopNames(ledger.views))
 const tagSuggestions = computed(() => distinctTags(ledger.views))
 
 /** Offered while converting a wish; it only fills the field, so the price is still confirmed by saving. */
@@ -300,7 +303,7 @@ onBeforeRouteLeave(() => state.confirmLeave())
       >
         <span>更多资料</span>
         <span class="disclosure__hint">{{
-          terms ? (kind === 'PLAN' ? '照片、款式、费用、渠道、备注' : '款式、费用、渠道、备注') : '款式、标签、渠道、备注'
+          terms ? (kind === 'PLAN' ? '照片、款式、费用、店家、备注' : '款式、费用、店家、备注') : '款式、标签、店家、备注'
         }}</span>
         <AppIcon name="chevronDown" :size="20" class="disclosure__icon" />
       </button>
@@ -335,6 +338,24 @@ onBeforeRouteLeave(() => state.confirmLeave())
           </template>
           <SelectField v-if="terms" v-model="form.timeZone" label="截止时区" :options="timeZoneOptions" hint="按卖家所在地选择，截止日以那里的日期为准。" />
         </div>
+        <section>
+          <h2 class="group-title">店家与再贩信息</h2>
+          <div class="list">
+            <TextField
+              v-model="form.shopName"
+              label="店家名称"
+              placeholder="请输入店家或店铺名称（选填）"
+              stacked
+              :error="errors.shopName"
+              :suggestions="shopNameSuggestions"
+            />
+            <ShopLinkField v-model="form.shopUrl" :error="errors.shopUrl" />
+            <div class="block">
+              <p class="block__label">再贩计划</p>
+              <SegmentedControl v-model="form.restockStatus" label="再贩计划" :options="restockOptions" />
+            </div>
+          </div>
+        </section>
         <div class="list">
           <TextField v-model="form.notes" label="备注" multiline placeholder="例如 工期、客服约定、搭配想法" :error="errors.notes" />
         </div>

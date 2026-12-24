@@ -6,7 +6,7 @@ The ledger exists only on the phone until you store a backup somewhere else. The
 
 | | 轻量备份 `.json` | 完整备份 `.zip` |
 | --- | --- | --- |
-| Records, payments, refunds, voided entries, tags, preferences | Yes | Yes |
+| Records, payments, refunds, voided entries, tags, shop information, preferences | Yes | Yes |
 | Photos | **No**, only their references | Every stored photo |
 | Typical use | Often; small enough for any mailbox | Before changing phones, and after adding photos |
 | Suggested by the app | After 7 days with changes, or 10 changed records | After 30 days if photos changed |
@@ -54,6 +54,11 @@ What you can rely on:
 
 Limits: 32 MB for a `.json` file, 600 MB for a `.zip` file and 800 MB after unpacking.
 
+### Backups from another version of the app
+
+- **Older backup, newer app:** always possible. Backups from version 1.0.0 know neither shops nor restock plans. Their records come back without a shop and with the restock status 尚未公布. Everything else is unchanged.
+- **Newer backup, older app:** refused with the advice to update the app first, because the old version would silently lose the new fields. This applies to backups from version 1.1.0 on a device that still has 1.0.0.
+
 ## Look inside without the app
 
 A full backup is an ordinary ZIP archive:
@@ -65,5 +70,7 @@ A full backup is an ordinary ZIP archive:
 | `images/` | The photos as ordinary image files |
 
 The backup center can also export readable CSV tables of the records and payments. They are for reading in a spreadsheet and **cannot be restored**.
+
+Shop information is stored as `shopName`, `shopUrl` and `restockStatus`, which is `PLANNED`, `NOT_PLANNED` or `UNKNOWN`. A file with a shop link that is not an ordinary web address is refused.
 
 Amounts in `data.json` are whole numbers in the smallest unit: `128000` means ¥1,280.00, while yen amounts are plain yen. `null` means that an amount is not known yet.

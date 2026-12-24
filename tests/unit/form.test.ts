@@ -4,7 +4,6 @@ import {
   formFromItem,
   mergeForms,
   normalizeTags,
-  normalizeUrl,
   parseItemForm,
   previewFinance,
   type FormKind,
@@ -178,16 +177,6 @@ describe('wardrobe form', () => {
 })
 
 describe('text clean-up', () => {
-  it('extracts a link from copied share text and refuses other protocols', () => {
-    expect(normalizeUrl('')).toBe('')
-    expect(normalizeUrl('「裙子」https://example.com/item?id=1 点击链接直接打开')).toBe('https://example.com/item?id=1')
-    expect(normalizeUrl('http://example.com/abc，复制本条信息')).toBe('http://example.com/abc')
-    expect(normalizeUrl('example.com/a')).toBe('https://example.com/a')
-    expect(normalizeUrl('javascript:alert(1)')).toBeNull()
-    expect(normalizeUrl('data:text/html,hi')).toBeNull()
-    expect(normalizeUrl('只是文字')).toBeNull()
-  })
-
   it('normalises tags', () => {
     expect(normalizeTags(['#甜系', ' 甜系 ', '花嫁、OP，JSK', ''])).toEqual(['甜系', '花嫁', 'OP', 'JSK'])
   })

@@ -15,7 +15,7 @@ import {
   type BackupDocument,
 } from './format'
 import { migrate } from './migrations'
-import { assertPhotoReferences, readDocument, readManifest, readSchemaVersion } from './validate'
+import { assertPhotoReferences, readDocument, readManifest, readSchemaVersion, type Raw } from './validate'
 
 type Bytes = Uint8Array<ArrayBuffer>
 
@@ -61,7 +61,7 @@ function parseJson(bytes: Bytes, name: string): unknown {
 function parseDocument(bytes: Bytes, name: string): BackupDocument {
   const raw = parseJson(bytes, name)
   const version = readSchemaVersion(raw, BACKUP_KIND)
-  return readDocument(migrate(raw as Record<string, unknown>, version))
+  return readDocument(migrate(raw as Raw, version))
 }
 
 // ---------------------------------------------------------------------------

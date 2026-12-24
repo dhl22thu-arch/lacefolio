@@ -15,8 +15,11 @@ import { UserFacingError } from '@/storage/errors'
 export const BACKUP_KIND = 'lacefolio-backup'
 export const ARCHIVE_KIND = 'lacefolio-archive'
 
-/** Increase when the shape of `data` changes, and add a step to migrations.ts. */
-export const SCHEMA_VERSION = 1
+/**
+ * Increase when the shape of `data` changes, and add a step to migrations.ts.
+ * 2: records have a shop name, a shop link and a restock status.
+ */
+export const SCHEMA_VERSION = 2
 
 export const MANIFEST_PATH = 'manifest.json'
 export const DATA_PATH = 'data.json'

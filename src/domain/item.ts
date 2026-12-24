@@ -1,12 +1,14 @@
 import { isValidLocalDate, isValidTimeZone } from './dates'
 import { assertRule, DomainError } from './errors'
 import { computeFinance, type ItemFinance } from './finance'
+import { toShopUrl } from './links'
 import { isValidAmount, sumMoney } from './money'
 import {
   CURRENCIES,
   FEE_KINDS,
   FEE_MODES,
   LIFECYCLES,
+  RESTOCK_STATUSES,
   sameTarget,
   SALE_TYPES,
   type Currency,
@@ -33,6 +35,13 @@ const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/
 
 export function isValidId(value: unknown): value is string {
   return typeof value === 'string' && ID_PATTERN.test(value)
+}
+
+/** Fields that were added after version 1.0.0. Records and backups from before do not have them. */
+export const SHOP_DEFAULTS: Pick<Item, 'shopName' | 'shopUrl' | 'restockStatus'> = {
+  shopName: null,
+  shopUrl: null,
+  restockStatus: 'UNKNOWN',
 }
 
 export function createEmptyItem(input: {
@@ -63,6 +72,7 @@ export function createEmptyItem(input: {
     release: { saleType: null, releaseDate: null },
     channel: '',
     url: '',
+    ...SHOP_DEFAULTS,
     notes: '',
     receivedDate: null,
     cancelledDate: null,
@@ -90,7 +100,7 @@ export function assertItemInvariants(item: Item): void {
 
   assertRule(item.name.trim() !== '', 'NAME_REQUIRED')
   assertRule(item.name.length <= LIMITS.name, 'TEXT_TOO_LONG')
-  for (const text of [item.brand, item.style, item.color, item.size, item.channel]) {
+  for (const text of [item.brand, item.style, item.color, item.size, item.channel, item.shopName ?? '']) {
     assertRule(text.length <= LIMITS.shortText, 'TEXT_TOO_LONG')
   }
   assertRule(item.url.length <= LIMITS.url && item.notes.length <= LIMITS.notes, 'TEXT_TOO_LONG')
@@ -116,6 +126,10 @@ export function assertItemInvariants(item: Item): void {
   assertRule(isValidTimeZone(item.timeZone), 'INVALID_TIME_ZONE')
   const { saleType } = item.release
   assertRule(saleType === null || (SALE_TYPES as readonly string[]).includes(saleType), 'INVALID_RELEASE')
+  if (item.shopUrl !== null) {
+    assertRule(item.shopUrl.length <= LIMITS.url && toShopUrl(item.shopUrl) !== null, 'INVALID_SHOP_URL')
+  }
+  assertRule((RESTOCK_STATUSES as readonly string[]).includes(item.restockStatus), 'INVALID_RESTOCK')
 
   assertLedger(item)
 }

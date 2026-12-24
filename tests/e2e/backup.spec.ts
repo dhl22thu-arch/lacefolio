@@ -10,6 +10,7 @@ import {
   generateBackup,
   openScreen,
   saveBackup,
+  watchClipboard,
 } from './support/actions'
 import { collection, photos } from './support/collection'
 import { seedLedger } from './support/seed'
@@ -251,21 +252,6 @@ test('offers saving to Files when the browser cannot share the file', async ({ a
     expect(file.buffer.subarray(0, 2).toString('latin1')).toBe('PK')
   }
 })
-
-/**
- * Returns a function that tells what the app copied last. Headless Chrome has a clipboard of its
- * own. WebKit may use the one of this computer, so there the call is only recorded.
- */
-async function watchClipboard(page: Page, browserName: string): Promise<() => Promise<string>> {
-  if (browserName === 'chromium') {
-    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
-    return () => page.evaluate(() => navigator.clipboard.readText())
-  }
-  await page.evaluate(() => {
-    navigator.clipboard.writeText = async (text) => void Object.assign(window, { copiedText: text })
-  })
-  return () => page.evaluate(() => (window as unknown as { copiedText: string }).copiedText)
-}
 
 test('keeps the recipient on this device and offers it for copying', async ({ app, browserName }) => {
   const copiedText = await watchClipboard(app, browserName)

@@ -3,7 +3,6 @@ import { computed, ref, watch } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
 import TextField from '@/components/fields/TextField.vue'
 import { deviceTimeZone, localDateInZone } from '@/domain/dates'
-import { copyText } from '@/shared/share'
 import { useSettingsStore } from '@/stores/settings'
 import { useUiStore } from '@/stores/ui'
 
@@ -40,18 +39,6 @@ async function remove(): Promise<void> {
   address.value = ''
   await store()
 }
-
-async function copy(text: string, message: string): Promise<void> {
-  if (await copyText(text)) {
-    ui.toast(message, 'success')
-    return
-  }
-  await ui.ask({
-    title: '没能自动复制，请长按下面的文字',
-    message: text,
-    actions: [{ value: 'close', label: '好', role: 'cancel' }],
-  })
-}
 </script>
 
 <template>
@@ -70,14 +57,14 @@ async function copy(text: string, message: string): Promise<void> {
         v-if="settings.backupEmail"
         type="button"
         class="row"
-        @click="copy(settings.backupEmail, '已复制邮箱地址')"
+        @click="ui.copy(settings.backupEmail, '已复制邮箱地址')"
       >
         <AppIcon name="copy" :size="22" class="row__icon" /><span class="row__main">复制邮箱地址</span>
       </button>
       <button v-if="settings.backupEmail" type="button" class="row row--danger" @click="remove">
         <AppIcon name="trash" :size="22" class="row__icon" /><span class="row__main row__title">移除备份邮箱</span>
       </button>
-      <button type="button" class="row" @click="copy(subject, '已复制邮件主题')">
+      <button type="button" class="row" @click="ui.copy(subject, '已复制邮件主题')">
         <AppIcon name="mail" :size="22" class="row__icon" />
         <span class="row__main">
           <span class="row__title">复制建议主题</span>

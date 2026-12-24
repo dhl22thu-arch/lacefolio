@@ -194,7 +194,7 @@ describe('wishlist and wardrobe', () => {
     const wish = (name: string, brand: string, tags: string[]) =>
       makeItem({ name, brand, tags, lifecycle: 'WISHLIST', hasPaymentPlan: false, price: null, deposit: null })
     const all = views([wish('甲', '星屑工坊', ['甜系', 'OP']), wish('乙', '星屑工坊', ['OP']), wish('丙', '蔷薇信', [])])
-    expect(names(filterGallery(all, { query: '', brand: '星屑工坊', tag: '甜系' }))).toEqual(['甲'])
+    expect(names(filterGallery(all, { query: '', brand: '星屑工坊', tag: '甜系', restock: null }))).toEqual(['甲'])
     expect(distinctBrands(all)).toEqual(['蔷薇信', '星屑工坊'])
   })
 

@@ -103,7 +103,7 @@ function clearFilter(key: 'status' | 'currency' | 'brand'): void {
       <SummaryCard />
 
       <div class="toolbar">
-        <SearchField v-model="query" placeholder="搜索裙名、品牌、标签" />
+        <SearchField v-model="query" placeholder="搜索裙名、品牌、店家" />
         <button
           type="button"
           class="toolbar__filter"

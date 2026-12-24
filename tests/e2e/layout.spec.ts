@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test'
 import { card, dialog, openScreen } from './support/actions'
-import { collection, demanding, LONG_NAME, OVERPAID_NAME, photos } from './support/collection'
-import { findOverflow, findSmallTargets, findUnnamed } from './support/inspect'
+import { collection, demanding, LONG_NAME, LONG_SHOP_URL, OVERPAID_NAME, photos } from './support/collection'
+import { findCutPlaceholders, findOverflow, findSmallTargets, findUnnamed } from './support/inspect'
 import { seedLedger } from './support/seed'
 import { expect, test } from './support/test'
 
@@ -9,14 +9,19 @@ import { expect, test } from './support/test'
 async function seedDemandingLedger(page: Page) {
   const items = demanding()
   await seedLedger(page, items, photos)
-  const pageOf = (name: string) => `/items/${items.find((item) => item.name === name)?.id ?? ''}`
-  return { longPage: pageOf(LONG_NAME), overpaidPage: pageOf(OVERPAID_NAME) }
+  const pageOf = (name: string, lifecycle = 'PLANNED') =>
+    `/items/${items.find((item) => item.name === name && item.lifecycle === lifecycle)?.id ?? ''}`
+  return { longPage: pageOf(LONG_NAME), overpaidPage: pageOf(OVERPAID_NAME), wishPage: pageOf(LONG_NAME, 'WISHLIST') }
 }
 
 type DemandingPages = Awaited<ReturnType<typeof seedDemandingLedger>>
 
 /** Calls `check` on every page, sheet and dialog of the app. */
-async function eachScreen(page: Page, { longPage, overpaidPage }: DemandingPages, check: (name: string) => Promise<void>): Promise<void> {
+async function eachScreen(
+  page: Page,
+  { longPage, overpaidPage, wishPage }: DemandingPages,
+  check: (name: string) => Promise<void>,
+): Promise<void> {
   const visit = async (path: string, heading: string) => {
     await openScreen(page, path)
     await expect(page.getByRole('heading', { name: heading, level: 1, exact: true })).toBeVisible()
@@ -40,6 +45,10 @@ async function eachScreen(page: Page, { longPage, overpaidPage }: DemandingPages
   await open([page.getByRole('button', { name: /筛选/ }), '排序与筛选'])
   await page.getByText('列表', { exact: true }).click()
   await visit('/wishlist', '心愿单')
+  const restock = page.getByRole('combobox', { name: '再贩计划' })
+  await restock.selectOption({ label: '暂无再贩计划' })
+  await check('filtered wishlist')
+  await restock.selectOption({ label: '全部' })
   await visit('/wardrobe', '我的衣橱')
   for (const [path, title] of [
     ['/totals/month-due', '本月待补尾款'],
@@ -48,6 +57,7 @@ async function eachScreen(page: Page, { longPage, overpaidPage }: DemandingPages
   ] as const) {
     await visit(path, title)
   }
+  await visit(wishPage, '裙子详情')
   await visit(longPage, '裙子详情')
   await open([page.getByRole('button', { name: '记录定金' }).first(), '记录付款'])
   await visit(overpaidPage, '裙子详情')
@@ -59,8 +69,18 @@ async function eachScreen(page: Page, { longPage, overpaidPage }: DemandingPages
   await open([page.getByRole('button', { name: '确认收货' }), '确认收货'])
   await visit('/new/plan', '新的定尾计划')
   await visit('/new/wish', '添加心愿')
+  await page.getByRole('button', { name: /更多资料/ }).click()
+  await check('complete form for a wish')
   await visit('/new/wardrobe', '添加到衣橱')
   await visit(`${longPage}/edit`, '编辑')
+  const shopLink = page.getByLabel('店家链接')
+  await shopLink.fill(`${LONG_SHOP_URL} ${LONG_SHOP_URL}2`)
+  await expect(page.getByRole('button', { name: /taobao\.com/ })).toHaveCount(2)
+  await check('form with two shop links')
+  await shopLink.fill('没有网址')
+  await shopLink.blur()
+  await expect(shopLink).toHaveAttribute('aria-invalid', 'true')
+  await check('form with a wrong shop link')
   await page.getByRole('button', { name: '添加费用' }).click()
   await check('form with a fee')
   await page.getByRole('button', { name: '取消', exact: true }).click()
@@ -82,7 +102,8 @@ for (const width of [375, 390, 393, 402, 430]) {
     const pages = await seedDemandingLedger(app)
     const problems: string[] = []
     await eachScreen(app, pages, async (name) => {
-      problems.push(...(await findOverflow(app)).map((problem) => `${name}: ${problem}`))
+      const found = [...(await findOverflow(app)), ...(await findCutPlaceholders(app))]
+      problems.push(...found.map((problem) => `${name}: ${problem}`))
     })
     expect(problems).toEqual([])
   })

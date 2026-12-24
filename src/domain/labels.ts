@@ -1,8 +1,19 @@
 import type { ItemFinance, PaymentStage } from './finance'
 import type { ItemForm } from './form'
 import type { ImpactKey } from './item'
+import type { ShopDestination } from './links'
 import type { Urgency, UrgencyLevel } from './urgency'
-import type { Currency, Fee, FeeKind, FeeMode, Item, Lifecycle, PaymentTarget, SaleType } from './types'
+import type {
+  Currency,
+  Fee,
+  FeeKind,
+  FeeMode,
+  Item,
+  Lifecycle,
+  PaymentTarget,
+  RestockStatus,
+  SaleType,
+} from './types'
 
 /** Every Chinese label that describes domain state lives here, so screens cannot disagree. */
 
@@ -35,6 +46,25 @@ export const SALE_TYPE_LABELS: Record<SaleType, string> = {
   RERELEASE: '再贩',
   SECOND_HAND: '二手',
   OTHER: '其他',
+}
+
+export const RESTOCK_LABELS: Record<RestockStatus, string> = {
+  PLANNED: '有再贩计划',
+  NOT_PLANNED: '暂无再贩计划',
+  UNKNOWN: '尚未公布',
+}
+
+/** For narrow places: the choice in forms and the badge in the wishlist. */
+export const RESTOCK_SHORT_LABELS: Record<RestockStatus, string> = {
+  PLANNED: '有再贩',
+  NOT_PLANNED: '暂无再贩',
+  UNKNOWN: '尚未公布',
+}
+
+export const SHOP_LINK_LABELS: Record<ShopDestination, string> = {
+  TAOBAO: '前往淘宝店铺',
+  TMALL: '前往天猫店铺',
+  WEBSITE: '访问店铺网站',
 }
 
 export const STAGE_LABELS: Record<PaymentStage, string> = {
@@ -93,6 +123,9 @@ export const FORM_FIELD_LABELS: Record<keyof ItemForm, string> = {
   timeZone: '截止时区',
   channel: '购买渠道',
   url: '来源链接',
+  shopName: '店家名称',
+  shopUrl: '店家链接',
+  restockStatus: '再贩计划',
   notes: '备注',
   saleType: '发售方式',
   releaseDate: '发售日期',

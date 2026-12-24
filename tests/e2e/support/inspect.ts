@@ -42,6 +42,23 @@ export async function findOverflow(page: Page): Promise<string[]> {
   }, screenWidth)
 }
 
+/** Placeholders explain what to enter, so at the usual text size they must fit into their field. */
+export async function findCutPlaceholders(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const context = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D
+    const problems: string[] = []
+    for (const input of document.querySelectorAll('input')) {
+      if (input.placeholder === '' || !input.checkVisibility()) continue
+      const { font, paddingLeft, paddingRight } = getComputedStyle(input)
+      context.font = font
+      const needed = context.measureText(input.placeholder).width
+      const room = input.clientWidth - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight)
+      if (needed > room + 0.5) problems.push(`"${input.placeholder}" needs ${Math.ceil(needed)}px but has ${Math.floor(room)}px`)
+    }
+    return problems
+  })
+}
+
 /** Controls must react within a 44 × 44px area, and focused fields must not trigger the iOS zoom. */
 export async function findSmallTargets(page: Page): Promise<string[]> {
   await settle(page)

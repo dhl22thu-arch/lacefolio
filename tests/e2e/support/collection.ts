@@ -84,6 +84,9 @@ export function collection(): Item[] {
       deposit: 20000,
       deadline: today,
       photoIds: ['photo-2'],
+      shopName: '白鹭洋装店 杭州旗舰店',
+      shopUrl: 'https://bailu.tmall.com/',
+      restockStatus: 'PLANNED',
     }),
     DEPOSIT_TARGET,
     20000,
@@ -163,7 +166,7 @@ export function collection(): Item[] {
     confirmReceipt(
       paid(
         paid(
-          plan({ name: '玻璃花窗', brand: '雾野裁缝铺', style: 'OP', color: '黑', size: 'M', price: 98000, deposit: 30000, photoIds: ['photo-5'], tags: ['哥特'] }),
+          plan({ name: '玻璃花窗', brand: '雾野裁缝铺', style: 'OP', color: '黑', size: 'M', price: 98000, deposit: 30000, photoIds: ['photo-5'], tags: ['哥特'], shopName: '二手转让', restockStatus: 'NOT_PLANNED' }),
           DEPOSIT_TARGET,
           30000,
         ),
@@ -194,14 +197,16 @@ export function collection(): Item[] {
     settled,
     cancelled,
     ...owned,
-    wish({ name: '极光邮差', brand: '月岛制衣所', referencePrice: 86000, release: { saleType: 'PREORDER', releaseDate: inDays(18) }, photoIds: ['photo-2'], tags: ['印花'] }),
-    wish({ name: '苹果园的第七日', brand: '雾野裁缝铺', referencePrice: 129900, photoIds: ['photo-1'], tags: ['印花', '长款'] }),
+    wish({ name: '极光邮差', brand: '月岛制衣所', referencePrice: 86000, release: { saleType: 'PREORDER', releaseDate: inDays(18) }, photoIds: ['photo-2'], tags: ['印花'], shopName: '雾月洋装原创设计', shopUrl: 'https://shop123456789.taobao.com/', restockStatus: 'PLANNED' }),
+    wish({ name: '苹果园的第七日', brand: '雾野裁缝铺', referencePrice: 129900, photoIds: ['photo-1'], tags: ['印花', '长款'], shopUrl: 'https://www.example.com/shop', restockStatus: 'NOT_PLANNED' }),
     wish({ name: '只记了名字的裙子' }),
   ]
 }
 
 export const LONG_NAME = '春日限定·雾中蔷薇园与第七座玻璃温室的午后茶会重工刺绣提花长款吊带连衣裙（预约再贩版）'
 export const OVERPAID_NAME = `多付了定金的${LONG_NAME}`
+/** Links copied from the website carry long tracking parameters. */
+export const LONG_SHOP_URL = `https://shop123456789.world.taobao.com/category-1234567890.htm?spm=${'a1z10.1-c.w5002-1234567890.4.'.repeat(20)}`
 
 /** The usual collection plus records with the longest names and largest amounts the app accepts. */
 export function demanding(): Item[] {
@@ -215,6 +220,9 @@ export function demanding(): Item[] {
     deadline: inDays(1),
     photoIds: ['photo-1', 'photo-2'],
     notes: '很长的备注'.repeat(30),
+    shopName: '名字特别长的雾月洋装原创设计工作室官方旗舰店'.repeat(4),
+    shopUrl: LONG_SHOP_URL,
+    restockStatus: 'PLANNED',
   }
   return [
     ...collection(),

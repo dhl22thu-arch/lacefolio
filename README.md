@@ -77,16 +77,19 @@ The app contains its own Chinese instructions under 设置 › 安装与使用�
 3. **Every total comes from `computeFinance`.** Screens and exports display its results and do not calculate.
 4. **History is never edited.** Payments and refunds are voided or replaced, and the original entry stays visible.
 5. **Every write is one transaction** that checks the record's revision. Every operation has an ID, so a repeated tap cannot add a second payment.
-6. **Changing stored data** needs a new Dexie version in `src/storage/db.ts`. If the backup format changes too, raise `SCHEMA_VERSION` and add a step to `src/backup/migrations.ts`, so that old backups can still be restored.
+6. **Stored records are never rewritten by an update.** A new optional field gets a default that `src/storage/db.ts` fills in whenever a record is read, as with `SHOP_DEFAULTS`. Changes that need a new index or another shape need a new Dexie version. In both cases raise `SCHEMA_VERSION` and add a step to `src/backup/migrations.ts`, so that old backups can still be restored.
+7. **Links are untrusted text.** Product links go through `safeHttpUrl` and shop links through `toShopUrl` before they are stored and again before they are shown. Neither of them loads anything.
 
 ## Known limitations
 
-- Not yet tried on a real iPhone. The automated tests run on a computer, in Chrome and WebKit at iPhone screen sizes. The iOS keyboard, Mail, Files, the home screen icon and updates need the [device checklist](docs/device-checklist.md).
+- Hardly tried on a real iPhone. Version 1.0.0 installs there and opens. The automated tests run on a computer, in Chrome and WebKit at iPhone screen sizes. The iOS keyboard, Mail, Files, links into the Taobao app and updates still need the [device checklist](docs/device-checklist.md).
 - Browsers may delete local data, and clearing website data always does. Only a backup outside the phone protects the records.
 - Backup files are not encrypted. Password protection is left for a later version.
 - A closed web app cannot send notifications or emails. Deadlines can be exported to the calendar as a snapshot.
 - Photos are stored as JPEG with a longest edge of 2048 pixels. The original files are not kept.
 - There is no synchronisation between devices. A restore replaces the ledger instead of merging two of them.
+- Shop links are only checked for their form, on the device. The app does not know whether a shop still exists, and iOS decides whether a Taobao link opens in the Taobao app or in the browser.
+- The restock status is a note that the user keeps up to date. Nothing looks it up or sends a reminder.
 - All payments of one order share one balance deadline. Instalments with separate dates are not supported.
 
 ## License

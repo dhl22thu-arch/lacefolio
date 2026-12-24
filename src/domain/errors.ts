@@ -14,6 +14,8 @@ export const DOMAIN_MESSAGES = {
   INVALID_TIME_ZONE: '时区无效',
   INVALID_FEE: '费用设置无效',
   INVALID_RELEASE: '发售信息无效',
+  INVALID_SHOP_URL: '店家链接无效',
+  INVALID_RESTOCK: '再贩计划无效',
   DUPLICATE_FEE: '费用编号重复',
   DEPOSIT_EXCEEDS_PRICE: '定金不能高于商品总价',
 

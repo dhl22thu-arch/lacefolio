@@ -8,12 +8,13 @@ import NavBar from '@/components/NavBar.vue'
 import ProgressBar from '@/components/ProgressBar.vue'
 import StatusPill from '@/components/StatusPill.vue'
 import { formatDate, formatTimestamp, timeZoneLabel, weekdayLabel } from '@/domain/dates'
-import { safeHttpUrl } from '@/domain/form'
 import { LIFECYCLE_LABELS, SALE_TYPE_LABELS, UNKNOWN_AMOUNT, variantText } from '@/domain/labels'
+import { safeHttpUrl } from '@/domain/links'
 import LedgerHistory from '@/features/item/LedgerHistory.vue'
 import PayableList from '@/features/item/PayableList.vue'
 import PhotoCarousel from '@/features/item/PhotoCarousel.vue'
 import PriceBreakdown from '@/features/item/PriceBreakdown.vue'
+import ShopInfo from '@/features/item/ShopInfo.vue'
 import { useItemActions } from '@/features/item/useItemActions'
 import NextPayment from '@/features/plan/NextPayment.vue'
 import { progressText, statusDisplay, useQuickActions } from '@/features/plan/presentation'
@@ -198,6 +199,11 @@ const recordActions = computed<RecordAction[]>(() => {
             <AppIcon name="external" :size="18" class="row__chevron" />
           </a>
         </div>
+      </section>
+
+      <section class="section">
+        <h3 class="section-title">店家与再贩信息</h3>
+        <ShopInfo :item="item" />
       </section>
 
       <section v-if="item.notes" class="section">

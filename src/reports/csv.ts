@@ -4,6 +4,7 @@ import {
   feeName,
   FEE_MODE_LABELS,
   LIFECYCLE_LABELS,
+  RESTOCK_LABELS,
   STAGE_LABELS,
   targetName,
   UNKNOWN_AMOUNT,
@@ -40,6 +41,8 @@ export function buildItemsCsv(views: ItemView[]): string {
     '裙名', '品牌', '款式', '颜色', '尺码', '标签', '记录状态', '付款进度', '截止状态', '币种',
     '商品总价', '计划总价', '预计总花费', '应付定金', '已付定金', '应付尾款', '已付尾款', '待补尾款',
     '全部待付', '已付净额', '费用明细', '尾款截止日', '时区', '购买渠道', '来源链接', '收货日期', '备注',
+    // New columns go to the end, so that spreadsheets built on an earlier export keep working.
+    '店家名称', '店家链接', '再贩计划',
   ]
   const rows = views.map(({ item, finance, stage, urgency }) => {
     const money = (amount: Minor | null) => amountCell(amount, item.currency)
@@ -73,6 +76,9 @@ export function buildItemsCsv(views: ItemView[]): string {
       item.url,
       item.receivedDate ?? '',
       item.notes,
+      item.shopName ?? '',
+      item.shopUrl ?? '',
+      RESTOCK_LABELS[item.restockStatus],
     ]
   })
   return toCsv([header, ...rows])

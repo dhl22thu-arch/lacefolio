@@ -2,8 +2,9 @@ import { isValidLocalDate } from './dates'
 import { DOMAIN_MESSAGES } from './errors'
 import { computeFinance, type ItemFinance } from './finance'
 import { LIMITS } from './item'
+import { normalizeUrl, readShopLink } from './links'
 import { moneyErrorMessage, parseMoney, toDecimalText } from './money'
-import type { Currency, Fee, FeeKind, FeeMode, Item, LocalDate, Minor, SaleType } from './types'
+import type { Currency, Fee, FeeKind, FeeMode, Item, LocalDate, Minor, RestockStatus, SaleType } from './types'
 
 /**
  * The editable, text-based state of a record and its conversion to typed values.
@@ -48,6 +49,10 @@ export interface ItemForm {
   timeZone: string
   channel: string
   url: string
+  shopName: string
+  /** As typed or pasted; may be a whole sharing message until it is saved. */
+  shopUrl: string
+  restockStatus: RestockStatus
   notes: string
   saleType: SaleType | ''
   releaseDate: string
@@ -77,6 +82,9 @@ export type ItemValues = Pick<
   | 'timeZone'
   | 'channel'
   | 'url'
+  | 'shopName'
+  | 'shopUrl'
+  | 'restockStatus'
   | 'notes'
   | 'release'
   | 'referencePrice'
@@ -126,6 +134,9 @@ export function formFromItem(item: Item, today: LocalDate): ItemForm {
     timeZone: item.timeZone,
     channel: item.channel,
     url: item.url,
+    shopName: item.shopName ?? '',
+    shopUrl: item.shopUrl ?? '',
+    restockStatus: item.restockStatus,
     notes: item.notes,
     saleType: item.release.saleType ?? '',
     releaseDate: item.release.releaseDate ?? '',
@@ -208,6 +219,9 @@ export function parseItemForm(form: ItemForm, kind: FormKind, today: LocalDate):
   const url = normalizeUrl(form.url)
   if (url === null) errors.url = '链接格式不正确，请粘贴以 http 或 https 开头的网址'
   else if (url.length > LIMITS.url) errors.url = '链接太长了'
+  const shopLink = readShopLink(form.shopUrl)
+  const shopLinkError = shopLinkMessage(form.shopUrl)
+  if (shopLinkError !== null) errors.shopUrl = shopLinkError
 
   const values: ItemValues = {
     name,
@@ -225,6 +239,9 @@ export function parseItemForm(form: ItemForm, kind: FormKind, today: LocalDate):
     timeZone: form.timeZone,
     channel: readText('channel', form.channel, LIMITS.shortText),
     url: url ?? '',
+    shopName: readText('shopName', form.shopName, LIMITS.shortText) || null,
+    shopUrl: shopLink.kind === 'LINK' ? shopLink.url : null,
+    restockStatus: form.restockStatus,
     notes: readText('notes', form.notes, LIMITS.notes),
     release: { saleType: form.saleType || null, releaseDate: readDate('releaseDate', form.releaseDate) },
     // Only wishes show this field; other kinds keep the stored value (see applyValues).
@@ -300,25 +317,20 @@ export function normalizeTags(tags: string[]): string[] {
   return [...new Set(cleaned)].slice(0, LIMITS.tags)
 }
 
-/**
- * Returns a clean http(s) address, "" for empty input or `null` when no address can be found.
- * Shopping apps copy links with text around them, so the first address inside the text is used.
- */
-export function normalizeUrl(input: string): string | null {
-  const text = input.trim()
-  if (text === '') return ''
-  const embedded = /https?:\/\/[^\s"'<>「」『』【】《》（），。！？；：、]+/i.exec(text)?.[0]
-  const candidate = embedded ?? (/^[\w-]+(\.[\w-]+)+([/?#]\S*)?$/.test(text) ? `https://${text}` : null)
-  return candidate === null ? null : safeHttpUrl(candidate)
-}
-
-/** Only http(s) links may ever be rendered; stored or imported text is not trusted. */
-export function safeHttpUrl(text: string): string | null {
-  try {
-    const url = new URL(text)
-    return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null
-  } catch {
-    return null
+/** Why the text in the shop link field cannot be saved as it is, or `null` when it can. */
+export function shopLinkMessage(input: string): string | null {
+  const link = readShopLink(input)
+  switch (link.kind) {
+    case 'EMPTY':
+      return null
+    case 'LINK':
+      return link.url.length > LIMITS.url ? '链接太长了' : null
+    case 'CHOICE':
+      return '找到多个网址，请选择其中一个'
+    case 'UNSAFE':
+      return '为了安全，只能保存 https:// 或 http:// 网址'
+    case 'INVALID':
+      return '没有找到有效网址，请粘贴以 https:// 开头的链接'
   }
 }
 

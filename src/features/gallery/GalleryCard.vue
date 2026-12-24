@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import PhotoImage from '@/components/PhotoImage.vue'
+import RestockPill from '@/components/RestockPill.vue'
 import StatusPill from '@/components/StatusPill.vue'
 import { SALE_TYPE_LABELS } from '@/domain/labels'
 import { isOpen, type ItemView } from '@/domain/selectors'
@@ -28,6 +29,10 @@ const badge = computed(() => {
         <RouterLink :to="`/items/${item.id}`" class="tile__link">{{ item.name }}</RouterLink>
       </h2>
       <p v-if="item.brand" class="tile__brand">{{ item.brand }}</p>
+      <!-- Only good news is worth a badge; it stays off the photo. -->
+      <p v-if="item.lifecycle === 'WISHLIST' && item.restockStatus === 'PLANNED'" class="tile__restock">
+        <RestockPill status="PLANNED" short />
+      </p>
       <p class="tile__note"><slot /></p>
     </div>
   </article>
@@ -92,6 +97,10 @@ const badge = computed(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.tile__restock {
+  margin: 4px 0 2px;
 }
 
 .tile__note:empty {

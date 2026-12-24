@@ -1,7 +1,7 @@
 import { monthOf } from './dates'
 import { computeFinance, nextStep, paymentStage, type ItemFinance, type NextStep, type PaymentStage } from './finance'
 import { addToTotals, type CurrencyTotals } from './money'
-import { CURRENCIES, type Currency, type Item, type LocalDate, type Minor } from './types'
+import { CURRENCIES, type Currency, type Item, type LocalDate, type Minor, type RestockStatus } from './types'
 import { computeUrgency, type Urgency } from './urgency'
 
 /** An item with everything derived from it. Screens read these values instead of recomputing them. */
@@ -368,6 +368,7 @@ export interface GalleryFilter {
   query: string
   brand: string | null
   tag: string | null
+  restock: RestockStatus | null
 }
 
 export function filterGallery(views: ItemView[], filter: GalleryFilter): ItemView[] {
@@ -376,7 +377,8 @@ export function filterGallery(views: ItemView[], filter: GalleryFilter): ItemVie
       ({ item }) =>
         matchesQuery(item, filter.query) &&
         (filter.brand === null || item.brand === filter.brand) &&
-        (filter.tag === null || item.tags.includes(filter.tag)),
+        (filter.tag === null || item.tags.includes(filter.tag)) &&
+        (filter.restock === null || item.restockStatus === filter.restock),
     )
     .sort(byCreated)
 }
@@ -389,6 +391,19 @@ export function distinctTags(views: ItemView[]): string[] {
   return distinct(views.flatMap((view) => view.item.tags))
 }
 
+/**
+ * Shop names to suggest while typing. Spellings that differ only in case, width or spaces are the
+ * same shop; the one from the record that was edited last is offered.
+ */
+export function distinctShopNames(views: ItemView[]): string[] {
+  const names = new Map<string, string>()
+  const byEdit = views.map((view) => view.item).sort((a, b) => a.updatedAt.localeCompare(b.updatedAt))
+  for (const { shopName } of byEdit) {
+    if (shopName !== null) names.set(withoutSpaces(normalizeText(shopName)), shopName)
+  }
+  return distinct([...names.values()])
+}
+
 function distinct(values: string[]): string[] {
   return [...new Set(values.filter((value) => value !== ''))].sort(collator.compare)
 }
@@ -397,12 +412,19 @@ function normalizeText(text: string): string {
   return text.normalize('NFKC').toLowerCase()
 }
 
+function withoutSpaces(text: string): string {
+  return text.replace(/\s+/g, '')
+}
+
 /** Every word of the query has to appear somewhere in the record's descriptive text. */
 export function matchesQuery(item: Item, query: string): boolean {
   const words = normalizeText(query).split(/\s+/).filter(Boolean)
   if (words.length === 0) return true
+  const names = [item.name, item.brand, item.shopName ?? '']
   const text = normalizeText(
-    [item.name, item.brand, item.style, item.color, item.size, item.channel, item.notes, ...item.tags].join('\n'),
+    [...names, item.style, item.color, item.size, item.channel, item.notes, ...item.tags].join('\n'),
   )
-  return words.every((word) => text.includes(word))
+  // Names mix scripts, and whether there is a space between "Pretty" and "上海店" is hard to remember.
+  const compactNames = names.map((name) => withoutSpaces(normalizeText(name)))
+  return words.every((word) => text.includes(word) || compactNames.some((name) => name.includes(word)))
 }

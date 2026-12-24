@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { test as base } from '@playwright/test'
-import { addPlan, card, chooseBackup, dumpLedger, openScreen, pay, saveBackup } from './support/actions'
+import { addPlan, card, chooseBackup, dumpLedger, openScreen, pay, saveBackup, saveForm } from './support/actions'
 import { collection, photos } from './support/collection'
 import { seedLedger } from './support/seed'
 import { StaticServer } from './support/staticServer'
@@ -60,6 +60,37 @@ test('starts without a network, records a payment, reloads and exports backups',
   await second.getByRole('button', { name: '替换并恢复' }).click()
   await expect(second.getByRole('heading', { name: '账本已恢复' })).toBeVisible()
   expect((await dumpLedger(second)).items).toHaveLength(before.items.length)
+})
+
+test('shows and changes shop information after a restart without a network', async ({ page, server }) => {
+  await installApp(page, server)
+  await openScreen(page, '/new/wish')
+  await page.getByLabel('裙名').fill('极光邮差')
+  await page.getByRole('button', { name: /更多资料/ }).click()
+  await page.getByLabel('店家名称').fill('雾月洋装 上海店')
+  await page.getByLabel('店家链接').fill('【淘宝】https://m.tb.cn/h.gKxYz12?tk=AbCdEf 「雾月洋装」点击链接直接打开')
+  await page.getByText('有再贩', { exact: true }).click()
+  await saveForm(page)
+  await expect(page.getByRole('heading', { name: '添加心愿' })).toBeHidden()
+  await server.stop()
+
+  const restarted = await page.context().newPage()
+  await page.close()
+  await openApp(restarted, server.url)
+  await openScreen(restarted, '/wishlist')
+  await expect(card(restarted, '极光邮差')).toContainText('有再贩')
+  await card(restarted, '极光邮差').getByRole('link').click()
+  await expect(restarted.getByText('雾月洋装 上海店')).toBeVisible()
+  await expect(restarted.getByRole('link', { name: '前往淘宝店铺' })).toHaveAttribute('href', 'https://m.tb.cn/h.gKxYz12?tk=AbCdEf')
+  await expect(restarted.getByText('有再贩计划')).toBeVisible()
+
+  await restarted.getByRole('link', { name: '编辑' }).click()
+  await restarted.getByText('暂无再贩', { exact: true }).click()
+  await saveForm(restarted)
+  await expect(restarted.getByText('暂无再贩计划')).toBeVisible()
+  await restarted.reload()
+  await expect(restarted.getByText('暂无再贩计划')).toBeVisible()
+  await expect(restarted.getByRole('link', { name: '前往淘宝店铺' })).toBeVisible()
 })
 
 test('offers an update, keeps the ledger and never reloads a tab with unsaved input', async ({ page, server }) => {

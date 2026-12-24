@@ -11,6 +11,8 @@ const props = withDefaults(
     hint?: string
     type?: 'text' | 'url' | 'email'
     multiline?: boolean
+    /** Label above the text, for long values and placeholders. */
+    stacked?: boolean
     /** Earlier values offered by the keyboard, for example known brands. */
     suggestions?: string[]
   }>(),
@@ -33,7 +35,7 @@ watch(model, () => props.multiline && nextTick(resize))
 </script>
 
 <template>
-  <FieldRow :id="id" :label="label" :error="error" :hint="hint" :stacked="multiline">
+  <FieldRow :id="id" :label="label" :error="error" :hint="hint" :stacked="multiline || stacked" :compact="stacked">
     <textarea
       v-if="multiline"
       :id="id"

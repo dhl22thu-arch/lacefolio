@@ -1,0 +1,865 @@
+{
+  "kind": "lacefolio-backup",
+  "format": "light",
+  "schemaVersion": 1,
+  "appVersion": "1.0.0",
+  "backupId": "a24fcbb5-0cec-4013-9281-4fee4d0df656",
+  "exportedAt": "2026-12-24T16:05:23.570Z",
+  "snapshotRevision": 15,
+  "includesPhotos": false,
+  "counts": {
+    "items": 15,
+    "wishes": 3,
+    "plans": 7,
+    "owned": 4,
+    "cancelled": 1,
+    "entries": 13,
+    "photos": 0,
+    "photosMissing": 6
+  },
+  "data": {
+    "items": [
+      {
+        "id": "item-1",
+        "lifecycle": "PLANNED",
+        "hasPaymentPlan": true,
+        "name": "雾中蔷薇园 提花长款吊带裙",
+        "brand": "雾野裁缝铺",
+        "style": "JSK",
+        "color": "酒红",
+        "size": "M",
+        "tags": [
+          "提花",
+          "长款"
+        ],
+        "photoIds": [
+          "photo-1",
+          "photo-4"
+        ],
+        "currency": "CNY",
+        "price": 128000,
+        "deposit": 30000,
+        "fees": [
+          {
+            "id": "fee-shipping",
+            "kind": "SHIPPING",
+            "label": "",
+            "mode": "BUNDLED",
+            "amount": 2000
+          },
+          {
+            "id": "fee-proxy",
+            "kind": "PROXY",
+            "label": "",
+            "mode": "SEPARATE",
+            "amount": 3000
+          }
+        ],
+        "ledger": [
+          {
+            "id": "entry-3",
+            "operationId": "op-2",
+            "amount": 30000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "DEPOSIT"
+            }
+          }
+        ],
+        "deadline": "2026-12-23",
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "官网",
+        "url": "https://example.com/rose-garden",
+        "notes": "客服确认过可以延后两天补款。\n想搭配米色蕾丝袜。",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:05:23.194Z",
+        "updatedAt": "2026-11-24T16:05:23.194Z",
+        "revision": 1,
+        "createdRevision": 1
+      },
+      {
+        "id": "item-10",
+        "lifecycle": "PLANNED",
+        "hasPaymentPlan": true,
+        "name": "胡桃夹子舞会",
+        "brand": "雾野裁缝铺",
+        "style": "JSK",
+        "color": "墨绿",
+        "size": "L",
+        "tags": [],
+        "photoIds": [
+          "photo-5"
+        ],
+        "currency": "CNY",
+        "price": 76000,
+        "deposit": 15000,
+        "fees": [],
+        "ledger": [
+          {
+            "id": "entry-12",
+            "operationId": "op-11",
+            "amount": 15000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "DEPOSIT"
+            }
+          },
+          {
+            "id": "entry-14",
+            "operationId": "op-13",
+            "amount": 20000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "BALANCE"
+            }
+          }
+        ],
+        "deadline": "2027-01-20",
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:14:23.194Z",
+        "updatedAt": "2026-11-24T16:14:23.194Z",
+        "revision": 4,
+        "createdRevision": 4
+      },
+      {
+        "id": "item-15",
+        "lifecycle": "PLANNED",
+        "hasPaymentPlan": true,
+        "name": "晚祷与白百合",
+        "brand": "白鹭洋装店",
+        "style": "JSK",
+        "color": "",
+        "size": "",
+        "tags": [],
+        "photoIds": [
+          "photo-6"
+        ],
+        "currency": "CNY",
+        "price": null,
+        "deposit": 20000,
+        "fees": [],
+        "ledger": [],
+        "deadline": null,
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:19:23.194Z",
+        "updatedAt": "2026-11-24T16:19:23.194Z",
+        "revision": 5,
+        "createdRevision": 5
+      },
+      {
+        "id": "item-16",
+        "lifecycle": "PLANNED",
+        "hasPaymentPlan": true,
+        "name": "花信风 半裙",
+        "brand": "月岛制衣所",
+        "style": "SK",
+        "color": "灰粉",
+        "size": "",
+        "tags": [],
+        "photoIds": [
+          "photo-4"
+        ],
+        "currency": "CNY",
+        "price": 42000,
+        "deposit": 10000,
+        "fees": [
+          {
+            "id": "fee-tax",
+            "kind": "TAX",
+            "label": "",
+            "mode": "SEPARATE",
+            "amount": 4560
+          }
+        ],
+        "ledger": [
+          {
+            "id": "entry-18",
+            "operationId": "op-17",
+            "amount": 10000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "DEPOSIT"
+            }
+          },
+          {
+            "id": "entry-20",
+            "operationId": "op-19",
+            "amount": 32000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "BALANCE"
+            }
+          }
+        ],
+        "deadline": "2026-12-13",
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:20:23.194Z",
+        "updatedAt": "2026-11-24T16:20:23.194Z",
+        "revision": 6,
+        "createdRevision": 6
+      },
+      {
+        "id": "item-21",
+        "lifecycle": "PLANNED",
+        "hasPaymentPlan": true,
+        "name": "旧信笺",
+        "brand": "白鹭洋装店",
+        "style": "",
+        "color": "",
+        "size": "",
+        "tags": [],
+        "photoIds": [],
+        "currency": "CNY",
+        "price": 52000,
+        "deposit": 12000,
+        "fees": [],
+        "ledger": [
+          {
+            "id": "entry-23",
+            "operationId": "op-22",
+            "amount": 12000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "DEPOSIT"
+            }
+          },
+          {
+            "id": "entry-25",
+            "operationId": "op-24",
+            "amount": 40000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "BALANCE"
+            }
+          }
+        ],
+        "deadline": null,
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:25:23.194Z",
+        "updatedAt": "2026-11-24T16:25:23.194Z",
+        "revision": 7,
+        "createdRevision": 7
+      },
+      {
+        "id": "item-26",
+        "lifecycle": "CANCELLED",
+        "hasPaymentPlan": true,
+        "name": "银杏邮局",
+        "brand": "月岛制衣所",
+        "style": "",
+        "color": "",
+        "size": "",
+        "tags": [],
+        "photoIds": [],
+        "currency": "CNY",
+        "price": 66000,
+        "deposit": 16000,
+        "fees": [],
+        "ledger": [
+          {
+            "id": "entry-28",
+            "operationId": "op-27",
+            "amount": 16000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "DEPOSIT"
+            }
+          }
+        ],
+        "deadline": null,
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": "2026-12-20",
+        "createdAt": "2026-11-24T16:30:23.194Z",
+        "updatedAt": "2026-11-24T16:30:23.194Z",
+        "revision": 8,
+        "createdRevision": 8
+      },
+      {
+        "id": "item-29",
+        "lifecycle": "OWNED",
+        "hasPaymentPlan": true,
+        "name": "玻璃花窗",
+        "brand": "雾野裁缝铺",
+        "style": "OP",
+        "color": "黑",
+        "size": "M",
+        "tags": [
+          "哥特"
+        ],
+        "photoIds": [
+          "photo-5"
+        ],
+        "currency": "CNY",
+        "price": 98000,
+        "deposit": 30000,
+        "fees": [],
+        "ledger": [
+          {
+            "id": "entry-31",
+            "operationId": "op-30",
+            "amount": 30000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "DEPOSIT"
+            }
+          },
+          {
+            "id": "entry-33",
+            "operationId": "op-32",
+            "amount": 68000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "BALANCE"
+            }
+          }
+        ],
+        "deadline": null,
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": "2026-11-15",
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:33:23.194Z",
+        "updatedAt": "2026-11-24T16:33:23.194Z",
+        "revision": 9,
+        "createdRevision": 9
+      },
+      {
+        "id": "item-34",
+        "lifecycle": "OWNED",
+        "hasPaymentPlan": true,
+        "name": "薄荷汽水",
+        "brand": "白鹭洋装店",
+        "style": "JSK",
+        "color": "薄荷绿",
+        "size": "S",
+        "tags": [
+          "碎花",
+          "夏季"
+        ],
+        "photoIds": [
+          "photo-3"
+        ],
+        "currency": "CNY",
+        "price": 45000,
+        "deposit": 10000,
+        "fees": [],
+        "ledger": [
+          {
+            "id": "entry-36",
+            "operationId": "op-35",
+            "amount": 10000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "DEPOSIT"
+            }
+          }
+        ],
+        "deadline": "2027-01-03",
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": "2026-12-22",
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:38:23.194Z",
+        "updatedAt": "2026-11-24T16:38:23.194Z",
+        "revision": 10,
+        "createdRevision": 10
+      },
+      {
+        "id": "item-37",
+        "lifecycle": "OWNED",
+        "hasPaymentPlan": false,
+        "name": "祖母的茶会",
+        "brand": "",
+        "style": "",
+        "color": "",
+        "size": "",
+        "tags": [
+          "碎花"
+        ],
+        "photoIds": [
+          "photo-1"
+        ],
+        "currency": "USD",
+        "price": 21050,
+        "deposit": null,
+        "fees": [],
+        "ledger": [],
+        "deadline": null,
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:41:23.194Z",
+        "updatedAt": "2026-11-24T16:41:23.194Z",
+        "revision": 11,
+        "createdRevision": 11
+      },
+      {
+        "id": "item-38",
+        "lifecycle": "OWNED",
+        "hasPaymentPlan": false,
+        "name": "无名旧裙",
+        "brand": "",
+        "style": "",
+        "color": "",
+        "size": "",
+        "tags": [],
+        "photoIds": [],
+        "currency": "CNY",
+        "price": null,
+        "deposit": null,
+        "fees": [],
+        "ledger": [],
+        "deadline": null,
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:42:23.194Z",
+        "updatedAt": "2026-11-24T16:42:23.194Z",
+        "revision": 12,
+        "createdRevision": 12
+      },
+      {
+        "id": "item-39",
+        "lifecycle": "WISHLIST",
+        "hasPaymentPlan": false,
+        "name": "极光邮差",
+        "brand": "月岛制衣所",
+        "style": "",
+        "color": "",
+        "size": "",
+        "tags": [
+          "印花"
+        ],
+        "photoIds": [
+          "photo-2"
+        ],
+        "currency": "CNY",
+        "price": null,
+        "deposit": null,
+        "fees": [],
+        "ledger": [],
+        "deadline": null,
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": 86000,
+        "release": {
+          "saleType": "PREORDER",
+          "releaseDate": "2027-01-12"
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:43:23.194Z",
+        "updatedAt": "2026-11-24T16:43:23.194Z",
+        "revision": 13,
+        "createdRevision": 13
+      },
+      {
+        "id": "item-4",
+        "lifecycle": "PLANNED",
+        "hasPaymentPlan": true,
+        "name": "星屑温室",
+        "brand": "白鹭洋装店",
+        "style": "OP",
+        "color": "墨蓝",
+        "size": "S",
+        "tags": [],
+        "photoIds": [
+          "photo-2"
+        ],
+        "currency": "CNY",
+        "price": 89800,
+        "deposit": 20000,
+        "fees": [],
+        "ledger": [
+          {
+            "id": "entry-6",
+            "operationId": "op-5",
+            "amount": 20000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "DEPOSIT"
+            }
+          }
+        ],
+        "deadline": "2026-12-25",
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:08:23.194Z",
+        "updatedAt": "2026-11-24T16:08:23.194Z",
+        "revision": 2,
+        "createdRevision": 2
+      },
+      {
+        "id": "item-40",
+        "lifecycle": "WISHLIST",
+        "hasPaymentPlan": false,
+        "name": "苹果园的第七日",
+        "brand": "雾野裁缝铺",
+        "style": "",
+        "color": "",
+        "size": "",
+        "tags": [
+          "印花",
+          "长款"
+        ],
+        "photoIds": [
+          "photo-1"
+        ],
+        "currency": "CNY",
+        "price": null,
+        "deposit": null,
+        "fees": [],
+        "ledger": [],
+        "deadline": null,
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": 129900,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:44:23.194Z",
+        "updatedAt": "2026-11-24T16:44:23.194Z",
+        "revision": 14,
+        "createdRevision": 14
+      },
+      {
+        "id": "item-41",
+        "lifecycle": "WISHLIST",
+        "hasPaymentPlan": false,
+        "name": "只记了名字的裙子",
+        "brand": "",
+        "style": "",
+        "color": "",
+        "size": "",
+        "tags": [],
+        "photoIds": [],
+        "currency": "CNY",
+        "price": null,
+        "deposit": null,
+        "fees": [],
+        "ledger": [],
+        "deadline": null,
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:45:23.194Z",
+        "updatedAt": "2026-11-24T16:45:23.194Z",
+        "revision": 15,
+        "createdRevision": 15
+      },
+      {
+        "id": "item-7",
+        "lifecycle": "PLANNED",
+        "hasPaymentPlan": true,
+        "name": "午后琴房的约定",
+        "brand": "月岛制衣所",
+        "style": "OP",
+        "color": "象牙白",
+        "size": "M",
+        "tags": [],
+        "photoIds": [
+          "photo-3"
+        ],
+        "currency": "JPY",
+        "price": 38500,
+        "deposit": 10000,
+        "fees": [],
+        "ledger": [
+          {
+            "id": "entry-9",
+            "operationId": "op-8",
+            "amount": 10000,
+            "date": "2026-12-05",
+            "note": "",
+            "originalPaymentId": null,
+            "replacesId": null,
+            "reallocation": false,
+            "createdAt": "2026-12-05T12:00:00.000Z",
+            "voidedAt": null,
+            "type": "PAYMENT",
+            "target": {
+              "kind": "DEPOSIT"
+            }
+          }
+        ],
+        "deadline": "2026-12-28",
+        "timeZone": "Asia/Shanghai",
+        "referencePrice": null,
+        "release": {
+          "saleType": null,
+          "releaseDate": null
+        },
+        "channel": "",
+        "url": "",
+        "notes": "",
+        "receivedDate": null,
+        "cancelledDate": null,
+        "createdAt": "2026-11-24T16:11:23.194Z",
+        "updatedAt": "2026-11-24T16:11:23.194Z",
+        "revision": 3,
+        "createdRevision": 3
+      }
+    ],
+    "photos": [
+      {
+        "id": "photo-1",
+        "type": "image/jpeg",
+        "width": 90,
+        "height": 120,
+        "byteSize": 2005,
+        "sha256": "6a70335360d276c8f7383748decaead97f8fb292e77f12442b0e260e056d99f4",
+        "createdAt": "2026-12-24T16:05:23.344Z",
+        "revision": 1
+      },
+      {
+        "id": "photo-2",
+        "type": "image/jpeg",
+        "width": 90,
+        "height": 120,
+        "byteSize": 2012,
+        "sha256": "d83f6c34228714db911e186e041c9b7b9b61602509147952c7fe227dcc85b5ca",
+        "createdAt": "2026-12-24T16:05:23.345Z",
+        "revision": 1
+      },
+      {
+        "id": "photo-3",
+        "type": "image/jpeg",
+        "width": 120,
+        "height": 90,
+        "byteSize": 1863,
+        "sha256": "fafb8f4692650853b3dd4aa66a7dfade745d97bcb22157572e1f4dc240c4d10a",
+        "createdAt": "2026-12-24T16:05:23.347Z",
+        "revision": 1
+      },
+      {
+        "id": "photo-4",
+        "type": "image/jpeg",
+        "width": 90,
+        "height": 120,
+        "byteSize": 1722,
+        "sha256": "67b7eea22ea7cd4c87b394088772675ea0e57f326e6047e0d456f241006d7d7d",
+        "createdAt": "2026-12-24T16:05:23.349Z",
+        "revision": 1
+      },
+      {
+        "id": "photo-5",
+        "type": "image/jpeg",
+        "width": 90,
+        "height": 120,
+        "byteSize": 1932,
+        "sha256": "9ffb0db227400dea5d3b261b6cdd89fb203396a9d04a2456baae23feb493b0ad",
+        "createdAt": "2026-12-24T16:05:23.350Z",
+        "revision": 1
+      },
+      {
+        "id": "photo-6",
+        "type": "image/jpeg",
+        "width": 120,
+        "height": 90,
+        "byteSize": 1977,
+        "sha256": "0631b8519cd5fad2a5e2808f0d238a4d9ebec0d8d889dea68efaf1f2ff44bd0a",
+        "createdAt": "2026-12-24T16:05:23.352Z",
+        "revision": 1
+      }
+    ],
+    "preferences": {
+      "theme": "system",
+      "defaultCurrency": "CNY",
+      "planSort": "DEADLINE",
+      "planView": "LIST"
+    }
+  }
+}

@@ -2,11 +2,20 @@
 import AppIcon from '../AppIcon.vue'
 
 /** Label, control and message of one form field. Controls refer to the message as `<id>-note`. */
-defineProps<{ id: string; label: string; error?: string; hint?: string; stacked?: boolean }>()
+defineProps<{
+  id: string
+  label: string
+  error?: string
+  hint?: string
+  /** Label above the control instead of beside it. */
+  stacked?: boolean
+  /** For a stacked single line, which brings enough space around its text with it. */
+  compact?: boolean
+}>()
 </script>
 
 <template>
-  <div class="field" :class="{ 'field--stacked': stacked }">
+  <div class="field" :class="{ 'field--stacked': stacked, 'field--compact': compact }">
     <label class="field__label" :for="id">{{ label }}</label>
     <div class="field__control"><slot /></div>
     <p v-if="error" :id="`${id}-note`" class="field__note field-error">
@@ -62,6 +71,18 @@ defineProps<{ id: string; label: string; error?: string; hint?: string; stacked?
 
 .field--stacked .field__note {
   padding: 6px 0 0;
+}
+
+.field--compact {
+  padding-bottom: 3px;
+}
+
+.field--compact .field__label {
+  margin-bottom: 0;
+}
+
+.field--compact .field__note {
+  padding: 3px 0 8px;
 }
 
 .field__note.field-error {

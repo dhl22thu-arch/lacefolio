@@ -1,6 +1,6 @@
 # Checklist for a real iPhone
 
-**Status: not done yet.** The automated tests simulate an iPhone-sized screen in Chrome and WebKit on a computer. They cannot show how Mail, Files, the iOS keyboard or the home screen behave. Use invented records for this test, and go through it before trusting the app with real ones.
+**Status: only started.** On 24 December 2026 the owner confirmed that version 1.0.0 installs and opens on a real iPhone. Every box below is still open. The automated tests simulate an iPhone-sized screen in Chrome and WebKit on a computer. They cannot show how Mail, Files, the iOS keyboard or the home screen behave. Use invented records for this test, and go through it before trusting the app with real ones.
 
 | Date | iPhone model | iOS version | App version (设置 › 关于) |
 | --- | --- | --- | --- |
@@ -23,6 +23,14 @@
 - [ ] Recording the balance from the home page takes two taps when the suggested amount and date are right.
 - [ ] Swiping back from the left edge returns to the previous page, and the list keeps its position.
 - [ ] Type something in a form, close the app completely and reopen the form. The input is offered as a draft.
+
+## Shop information
+
+- [ ] Copy a sharing message in the Taobao app and paste it into 店家链接. Only the address stays in the field.
+- [ ] 前往淘宝店铺 in the installed app opens the shop, in the Taobao app or in a browser view. Note which: ____________
+- [ ] Returning from there shows the same page of 蕾丝手账 as before.
+- [ ] The copy button next to the link puts the address on the clipboard.
+- [ ] 再贩计划 in the wishlist opens the iOS menu without zooming the page.
 
 ## Photos
 

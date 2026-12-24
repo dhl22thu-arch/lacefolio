@@ -13,7 +13,8 @@ The owner keeps the requirements outside this repository. This page records how 
 | 5. Offline | Installable app, service worker, controlled updates, icons | Done |
 | 6. Verification | Unit tests, browser tests, layout checks, production build | Done in Chrome and WebKit on a computer |
 | 7. Publishing | [GitHub Pages](deployment.md#4-github-pages), checked at the live address in Chrome and WebKit, also without a network | Done |
-| 8. Real iPhone | [Device checklist](device-checklist.md) | **Open** |
+| 8. Real iPhone | Installs and opens. The rest of the [device checklist](device-checklist.md) | **Open** |
+| 9. Version 1.1.0 | [Shop information and restock status](#version-110-shop-information-and-restock-status) | Done in Chrome and WebKit on a computer |
 
 ## Decisions
 
@@ -57,6 +58,42 @@ Numbers refer to section 6 of the requirements.
 | 20 | Long names, large totals, keyboard, dark mode, narrow screens | | `layout` |
 
 `model.test.ts` adds random histories: 400 orders with up to 30 payments, refunds, corrections, transfers and cancellations each. After every step the results are compared with a second, separately written version of the formulas and with a simple cash book.
+
+## Version 1.1.0: shop information and restock status
+
+Every record can have a shop name, a shop link and a restock status. All three are optional.
+
+| Topic | Decision | Reason |
+| --- | --- | --- |
+| Existing records | Not rewritten. `db.ts` fills in missing fields whenever a record is read | No migration can go wrong, and the database keeps its version |
+| Backup format | Version 2, with a step that upgrades version 1 | Old backups can be restored, and an old app refuses new ones instead of losing the new fields |
+| Restock status | Three values, 尚未公布 by default | "Not known" and "not planned" are different answers |
+| Restock and money | No formula, filter or status of the payment plan reads it | It can never change an amount |
+| Shop link and product link | Two fields. The existing product link keeps its name `url` and its rules | A shop outlives a single product page |
+| Sharing messages | The address is picked out when the text is pasted. With several addresses the user chooses | The user sees what will be saved |
+| Checking links | By form only, without a network. Refused: other schemes, a name before `@`, addresses without a public domain | They could run code or pose as a shop |
+| Destination label | Host only: `taobao.com` and `tb.cn`, `tmall.com` and `tmall.hk`, everything else is a website | `taobao.com.example.com` is not Taobao |
+| Place in the form | The folded part 更多资料 | Adding a record takes as few steps as before |
+
+Numbers refer to section 11 of the update requirements. Unless noted otherwise, the unit tests are in `shop.test.ts` and the browser tests in `shop.spec.ts`.
+
+| No. | Topic | Unit tests | Browser tests |
+| --- | --- | --- | --- |
+| 1–3 | Without the new fields, only a shop name, only a link | Yes | Yes |
+| 4–6 | Sharing messages, wrong and unsafe links | Yes, and `links` | Yes |
+| 7–8 | Badge, change visible everywhere at once | | Yes |
+| 9 | Records and drafts from before the update | Yes | Yes |
+| 10–11 | Brand unchanged, link cleared | Yes | Yes |
+| 12–13 | Search and wishlist filter | Yes | Yes |
+| 14–15 | Wish to plan to wardrobe | Yes | Yes |
+| 16–17 | Backup and restore, files made with version 1.0.0 | Yes, and `backup` | Yes |
+| 18 | Paid dress keeps its history and totals | Yes | Yes |
+| 19 | Restart without a network | | `offline` |
+| 20 | Everything from before | All earlier tests | All earlier tests |
+
+`tests/fixtures` holds two backups with fictional records that the published version 1.0.0 wrote. Do not regenerate them: they prove that real old files can be restored.
+
+Before release, the update itself was tried once in both browsers: version 1.0.0 with records, payments, photos, settings and an unsaved draft was updated through 新版本已准备好. The stored data was identical afterwards.
 
 ## Left for later
 

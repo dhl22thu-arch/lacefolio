@@ -57,6 +57,9 @@ async function fillDevice(db: LacefolioDatabase) {
       referencePrice: yuan(1280.5),
       release: { saleType: 'PREORDER', releaseDate: '2027-03-01' },
       url: 'https://example.com/wish',
+      shopName: '雾月洋装 "上海店"',
+      shopUrl: 'https://m.tb.cn/h.5AbCdEf?tk=1',
+      restockStatus: 'PLANNED',
     }),
   ]
   for (const [index, item] of items.entries()) {
@@ -290,6 +293,8 @@ describe('acceptance 18: rejected files never touch the ledger', () => {
     ['invalid time zone', (d) => (item(d, '取消了').timeZone = 'Moon/Base')],
     ['unsafe id', (d) => (item(d, '取消了').id = '../../etc/passwd')],
     ['script link', (d) => (item(d, '心愿').url = 'javascript:alert(1)')],
+    ['script link to a shop', (d) => (item(d, '心愿').shopUrl = 'javascript:alert(1)')],
+    ['unknown restock status', (d) => (item(d, '心愿').restockStatus = 'YES')],
     ['oversized text', (d) => (item(d, '取消了').name = '裙'.repeat(500))],
     ['duplicate record', (d) => (item(d, '取消了').id = item(d, '心愿').id)],
     ['removed record', (d) => d.data.items.pop()],

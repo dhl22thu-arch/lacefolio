@@ -12,7 +12,7 @@ const toOptions = (values: string[], prefix = '') => values.map((value) => ({ va
 
 <template>
   <div class="filters">
-    <SearchField v-model="query" placeholder="搜索裙名、品牌、标签" />
+    <SearchField v-model="query" placeholder="搜索裙名、品牌、店家、标签" />
     <ChipGroup v-if="brands.length > 0" v-model="brand" label="按品牌筛选" :options="toOptions(brands)" clearable scroll />
     <ChipGroup v-if="tags.length > 0" v-model="tag" label="按标签筛选" :options="toOptions(tags, '#')" clearable scroll />
   </div>

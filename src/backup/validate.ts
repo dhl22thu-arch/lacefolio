@@ -1,7 +1,7 @@
 import { isValidLocalDate, isValidTimeZone } from '@/domain/dates'
 import { DomainError } from '@/domain/errors'
-import { safeHttpUrl } from '@/domain/form'
 import { assertItemInvariants, isValidId, LIMITS } from '@/domain/item'
+import { safeHttpUrl, toShopUrl } from '@/domain/links'
 import { isValidAmount } from '@/domain/money'
 import { PLAN_SORTS } from '@/domain/selectors'
 import {
@@ -10,6 +10,7 @@ import {
   FEE_KINDS,
   FEE_MODES,
   LIFECYCLES,
+  RESTOCK_STATUSES,
   SALE_TYPES,
   type Fee,
   type Item,
@@ -37,13 +38,13 @@ import {
  * checked, and the first problem is reported with the record and field it belongs to.
  */
 
-type Raw = Record<string, unknown>
+export type Raw = Record<string, unknown>
 
 function invalid(where: string, what: string): never {
   throw new BackupError('INVALID_DATA', `备份数据有误：${where}的${what}无效。`)
 }
 
-function isRaw(value: unknown): value is Raw {
+export function isRaw(value: unknown): value is Raw {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
@@ -74,6 +75,10 @@ class FieldReader {
   text(key: string, label: string, limit: number): string {
     const value = this.source[key]
     return typeof value === 'string' && value.length <= limit ? cleanText(value) : this.fail(label)
+  }
+
+  optionalText(key: string, label: string, limit: number): string | null {
+    return this.source[key] === null ? null : this.text(key, label, limit).trim() || null
   }
 
   id(key: string, label = '编号'): string {
@@ -197,6 +202,7 @@ function readItem(value: unknown, index: number): Item {
   const url = reader.text('url', '来源链接', LIMITS.url)
   // Rendering would block other protocols anyway, but the app never writes them, so refuse them here.
   if (url !== '' && safeHttpUrl(url) === null) reader.fail('来源链接')
+  const shopLink = reader.optionalText('shopUrl', '店家链接', LIMITS.url)
 
   const texts = (key: string, label: string, limit: number, length: number) =>
     reader
@@ -228,6 +234,9 @@ function readItem(value: unknown, index: number): Item {
     },
     channel: reader.text('channel', '购买渠道', LIMITS.shortText),
     url,
+    shopName: reader.optionalText('shopName', '店家名称', LIMITS.shortText),
+    shopUrl: shopLink === null ? null : (toShopUrl(shopLink) ?? reader.fail('店家链接')),
+    restockStatus: reader.oneOf('restockStatus', '再贩计划', RESTOCK_STATUSES),
     notes: reader.text('notes', '备注', LIMITS.notes),
     receivedDate: reader.optionalDate('receivedDate', '收货日期'),
     cancelledDate: reader.optionalDate('cancelledDate', '取消日期'),

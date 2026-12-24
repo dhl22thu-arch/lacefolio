@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { ItemForm } from '@/domain/form'
+import { SHOP_DEFAULTS } from '@/domain/item'
 import type { Item, PhotoMeta, Timestamp } from '@/domain/types'
 
 /**
@@ -71,6 +72,9 @@ export class LacefolioDatabase extends Dexie {
       draftPhotos: 'id, draftKey',
       meta: 'key',
     })
+    // Records from older versions stay untouched on the device. Whatever they lack is filled in each
+    // time they are read, so every part of the app, backups included, only ever sees complete ones.
+    this.items.hook('reading', (stored: Item | undefined) => stored && { ...SHOP_DEFAULTS, ...stored })
   }
 }
 

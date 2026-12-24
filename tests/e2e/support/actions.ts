@@ -92,6 +92,39 @@ export async function chooseBackup(page: Page, file: SavedFile): Promise<void> {
   await page.locator('input[type=file]').setInputFiles(file)
 }
 
+/**
+ * Returns a function that tells what the app copied last. Headless Chrome has a clipboard of its
+ * own. WebKit may use the one of this computer, so there the call is only recorded.
+ */
+export async function watchClipboard(page: Page, browserName: string): Promise<() => Promise<string>> {
+  if (browserName === 'chromium') {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+    return () => page.evaluate(() => navigator.clipboard.readText())
+  }
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async (text) => void Object.assign(window, { copiedText: text })
+  })
+  return () => page.evaluate(() => (window as unknown as { copiedText: string }).copiedText)
+}
+
+/** Pastes into a field: with the keyboard in Chrome, with an equal event in WebKit. */
+export async function paste(field: Locator, text: string, browserName: string): Promise<void> {
+  const page = field.page()
+  if (browserName === 'chromium') {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.evaluate((value) => navigator.clipboard.writeText(value), text)
+    await field.press('ControlOrMeta+V')
+    return
+  }
+  await field.evaluate((element: HTMLInputElement, value) => {
+    const clipboardData = new DataTransfer()
+    clipboardData.setData('text/plain', value)
+    element.focus()
+    const event = new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true })
+    if (element.dispatchEvent(event)) document.execCommand('insertText', false, value)
+  }, text)
+}
+
 export interface LedgerDump {
   items: Record<string, unknown>[]
   photos: { id: string; sha256: string; stored: string | null; thumbnail: boolean }[]

@@ -8,11 +8,12 @@ import NavBar from '@/components/NavBar.vue'
 import { formatShortDate } from '@/domain/dates'
 import GalleryCard from '@/features/gallery/GalleryCard.vue'
 import GalleryFilters from '@/features/gallery/GalleryFilters.vue'
+import RestockFilter from '@/features/gallery/RestockFilter.vue'
 import { useGallery } from '@/features/gallery/useGallery'
 import { useLedgerStore } from '@/stores/ledger'
 
 const ledger = useLedgerStore()
-const { query, brand, tag, brands, tags, results, reset } = useGallery(computed(() => ledger.wishViews))
+const { query, brand, tag, restock, brands, tags, results, reset } = useGallery(computed(() => ledger.wishViews))
 </script>
 
 <template>
@@ -33,7 +34,10 @@ const { query, brand, tag, brands, tags, results, reset } = useGallery(computed(
 
     <template v-else>
       <GalleryFilters v-model:query="query" v-model:brand="brand" v-model:tag="tag" :brands="brands" :tags="tags" />
-      <p class="count">{{ results.length }} 件</p>
+      <div class="summary">
+        <p class="count">{{ results.length }} 件</p>
+        <RestockFilter v-model="restock" />
+      </div>
       <div v-if="results.length > 0" class="gallery">
         <GalleryCard v-for="view in results" :key="view.item.id" :view="view">
           <template v-if="view.item.referencePrice !== null || view.item.release.releaseDate">
@@ -54,8 +58,15 @@ const { query, brand, tag, brands, tags, results, reset } = useGallery(computed(
 </template>
 
 <style scoped>
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 14px 4px;
+}
+
 .count {
-  margin: 12px 4px 10px;
   color: var(--text-2);
   font-size: var(--fs-foot);
 }
