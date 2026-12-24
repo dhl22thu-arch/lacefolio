@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+test-results/
+playwright-report/
+*.local
+*.log
+.DS_Store
+Thumbs.db
+
+# The owner's requirements document is not part of the public repository
+Lacefolio-PWA-Development-Prompt.md
+
+# Never commit private exports made with the app
+Lacefolio_*.json
+Lacefolio_*.zip
+Lacefolio_*.csv
+Lacefolio_*.ics

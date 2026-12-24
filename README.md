@@ -1,0 +1,92 @@
+# Lacefolio · 蕾丝手账
+
+An offline-first web app for one person to track dress orders: agreed deposits, balance deadlines, separate fees, a wishlist and a private wardrobe. It installs on an iPhone from Safari, and its interface is in Simplified Chinese.
+
+- **No account, server, analytics or third-party requests.** The production build carries a content security policy that only allows its own origin.
+- **Data stays on the device.** Records and photos live in IndexedDB. They leave it only in files that the user exports.
+- **Works offline after the first visit**, including photos, backup and restore.
+
+## Quick start
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open <http://localhost:5173>. The development server has no service worker. To try the offline behaviour, run the production build:
+
+```sh
+npm run build
+npm run preview
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run typecheck` | Strict type check of the app, tests and configuration |
+| `npm test` | Unit tests for calculations, storage, backup and exports |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serves `dist/` locally |
+| `npm run test:e2e` | Browser tests against `dist/`, so build first. Uses the installed Chrome. |
+| `npm run icons` | Renders the PNG icons from `public/icons/icon.svg` |
+
+The browser tests can also run in WebKit, the engine behind Safari. Install Playwright's build once with `npx playwright install webkit` (about 70 MB), then set `PW_WEBKIT`:
+
+```powershell
+$env:PW_WEBKIT = 1; npm run test:e2e
+```
+
+```sh
+PW_WEBKIT=1 npm run test:e2e
+```
+
+The first form is for PowerShell, the second for macOS and Linux. `PW_CHANNEL=msedge` uses Edge instead of Chrome.
+
+## Guides
+
+- [Deploy the static files](docs/deployment.md)
+- [Install on an iPhone](docs/iphone-installation.md)
+- [Back up by email and recover](docs/backup-and-recovery.md)
+- [Checklist for a real iPhone](docs/device-checklist.md)
+- [Implementation plan, decisions and test coverage](docs/implementation-plan.md)
+
+The app contains its own Chinese instructions under 设置 › 安装与使用说明, which also work offline.
+
+## Structure
+
+| Folder | Contents |
+| --- | --- |
+| `src/domain` | Money, dates, payments, totals and deadlines as pure functions. No Vue, no browser APIs. |
+| `src/storage` | IndexedDB schema, transactions, conflict checks, drafts, storage persistence |
+| `src/backup` | Backup formats, validation, migrations, restore, protection status |
+| `src/media` | Photo decoding, scaling and loading |
+| `src/reports` | CSV and calendar exports |
+| `src/stores` | Pinia stores that connect storage and screens |
+| `src/features`, `src/views`, `src/components` | Screens and interface parts |
+| `src/pwa` | Service worker registration and updates |
+| `tests/unit`, `tests/e2e` | Vitest and Playwright tests. All fixtures are fictional. |
+
+## Rules to keep when changing code
+
+1. **Money is an integer** in the smallest unit: fen, cents or whole yen. Parse input with `parseMoney`, never with `Number` or `parseFloat`.
+2. **`null` means unknown, `0` means zero.** Unknown amounts spread through the formulas and appear as 待确认.
+3. **Every total comes from `computeFinance`.** Screens and exports display its results and do not calculate.
+4. **History is never edited.** Payments and refunds are voided or replaced, and the original entry stays visible.
+5. **Every write is one transaction** that checks the record's revision. Every operation has an ID, so a repeated tap cannot add a second payment.
+6. **Changing stored data** needs a new Dexie version in `src/storage/db.ts`. If the backup format changes too, raise `SCHEMA_VERSION` and add a step to `src/backup/migrations.ts`, so that old backups can still be restored.
+
+## Known limitations
+
+- Not yet tried on a real iPhone. The automated tests run on a computer, in Chrome and WebKit at iPhone screen sizes. The iOS keyboard, Mail, Files, the home screen icon and updates need the [device checklist](docs/device-checklist.md).
+- Browsers may delete local data, and clearing website data always does. Only a backup outside the phone protects the records.
+- Backup files are not encrypted. Password protection is left for a later version.
+- A closed web app cannot send notifications or emails. Deadlines can be exported to the calendar as a snapshot.
+- Photos are stored as JPEG with a longest edge of 2048 pixels. The original files are not kept.
+- There is no synchronisation between devices. A restore replaces the ledger instead of merging two of them.
+- All payments of one order share one balance deadline. Instalments with separate dates are not supported.
+
+## License
+
+No license has been chosen yet, so nobody else has permission to reuse the code. MIT is a suggestion for the owner to approve: add a `LICENSE` file with the MIT text and your own name, and set `"license": "MIT"` in `package.json`.

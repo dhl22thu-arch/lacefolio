@@ -1,0 +1,150 @@
+/*
+ * Design tokens. Soft ivory paper, muted rose accents and dark warm type.
+ * Every text/background pair used by components has a contrast of at least 4.5:1.
+ */
+:root {
+  color-scheme: light;
+
+  --bg: #f8f3ec;
+  --surface: #fffdfa;
+  --elevated: #fbf7f1;
+  --sunken: #f1e9df;
+  --neutral-soft: #efe7dd;
+  --track: #96858a;
+  /* Selected part of a segmented control: always lighter than its groove. */
+  --thumb: #fffdfa;
+
+  --text: #33272a;
+  --text-2: #6e5d62;
+  --text-3: #7a696e;
+  --separator: rgba(74, 52, 58, 0.13);
+  --stitch: rgba(168, 78, 98, 0.32);
+
+  --accent: #a84e62;
+  --accent-pressed: #93414f;
+  --accent-text: #9a4257;
+  --accent-soft: #f6e4e4;
+  --on-accent: #ffffff;
+
+  --danger: #ae322b;
+  --danger-soft: #fbe6e2;
+  --warning: #85520d;
+  --warning-soft: #faecd2;
+  --success: #38684d;
+  --success-soft: #e3efe5;
+
+  /* Solid enough that labels keep 4.5:1 over any photo, even where a browser does not blur. */
+  --glass: rgba(255, 251, 246, 0.9);
+  --glass-edge: rgba(120, 86, 92, 0.16);
+  --scrim: rgba(48, 30, 34, 0.38);
+  --shadow-card: 0 1px 2px rgba(84, 56, 62, 0.05), 0 6px 20px rgba(84, 56, 62, 0.05);
+  --shadow-float: 0 2px 6px rgba(84, 56, 62, 0.08), 0 12px 32px rgba(84, 56, 62, 0.16);
+
+  --font: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI',
+    'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  /* SF Pro Rounded on Apple devices; a gentle voice for amounts without shipping a font file. */
+  --font-number: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI',
+    system-ui, sans-serif;
+
+  --fs-large-title: 2rem;
+  --fs-title: 1.375rem;
+  --fs-headline: 1.0625rem;
+  --fs-body: 1rem;
+  --fs-sub: 0.9375rem;
+  --fs-foot: 0.8125rem;
+  --fs-caption: 0.75rem;
+
+  --radius-card: 22px;
+  --radius-photo: 14px;
+  --radius-pill: 999px;
+
+  --page-gutter: 16px;
+  --touch: 44px;
+  --tabbar-height: 62px;
+
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --fast: 160ms;
+  --normal: 320ms;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Height covered by the on-screen keyboard; maintained by useViewport. */
+  --keyboard-inset: 0px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --bg: #171214;
+    --surface: #231c1f;
+    --elevated: #1e181a;
+    --sunken: #30272b;
+    --neutral-soft: #33292d;
+    --track: #7d6d73;
+    --thumb: #5b4a51;
+
+    --text: #f6eeec;
+    --text-2: #bbaaae;
+    --text-3: #a08f96;
+    --separator: rgba(255, 232, 232, 0.13);
+    --stitch: rgba(237, 169, 182, 0.34);
+
+    --accent: #db8f9e;
+    --accent-pressed: #c97c8b;
+    --accent-text: #eda9b6;
+    --accent-soft: #452b32;
+    --on-accent: #2b1218;
+
+    --danger: #ff9a8f;
+    --danger-soft: #4a2521;
+    --warning: #f0c077;
+    --warning-soft: #43311b;
+    --success: #93cda8;
+    --success-soft: #22382b;
+
+    --glass: rgba(42, 33, 37, 0.9);
+    --glass-edge: rgba(255, 232, 232, 0.14);
+    --scrim: rgba(0, 0, 0, 0.56);
+    --shadow-card: 0 0 0 0.5px rgba(255, 232, 232, 0.07);
+    --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.48);
+  }
+}
+
+/* The same values again for an explicit dark choice; custom properties cannot be shared across a media query. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #171214;
+  --surface: #231c1f;
+  --elevated: #1e181a;
+  --sunken: #30272b;
+  --neutral-soft: #33292d;
+  --track: #7d6d73;
+  --thumb: #5b4a51;
+
+  --text: #f6eeec;
+  --text-2: #bbaaae;
+  --text-3: #a08f96;
+  --separator: rgba(255, 232, 232, 0.13);
+  --stitch: rgba(237, 169, 182, 0.34);
+
+  --accent: #db8f9e;
+  --accent-pressed: #c97c8b;
+  --accent-text: #eda9b6;
+  --accent-soft: #452b32;
+  --on-accent: #2b1218;
+
+  --danger: #ff9a8f;
+  --danger-soft: #4a2521;
+  --warning: #f0c077;
+  --warning-soft: #43311b;
+  --success: #93cda8;
+  --success-soft: #22382b;
+
+  --glass: rgba(42, 33, 37, 0.9);
+  --glass-edge: rgba(255, 232, 232, 0.14);
+  --scrim: rgba(0, 0, 0, 0.56);
+  --shadow-card: 0 0 0 0.5px rgba(255, 232, 232, 0.07);
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
